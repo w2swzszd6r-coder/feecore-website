@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEECORE 官网可视化内容管理后台</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g-deep: #0D3B2E;
+      --g-pine: #07241B;
+      --g-nat: #2A7A50;
+      --g-soft: #EDF5F0;
+      --g-mist: #F6FAF7;
+      --g-border: #D5E4DB;
+      --ink: #10241C;
+      --ink2: #445850;
+      --muted: #6B7F76;
+      --white: #FFFFFF;
+      --danger: #B42318;
+      --warn: #B54708;
+      --ok: #1E7E4E;
+      --radius: 10px;
+      --shadow: 0 4px 18px rgba(13, 59, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F3F7F5;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Top Sticky Admin Header */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--g-deep);
+      color: var(--white);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(7, 36, 27, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-brand img {
+      height: 36px;
+      width: auto;
+      background: rgba(255,255,255,0.96);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .admin-brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .admin-brand-title span {
+      font-size: 0.76rem;
+      color: #A8E3BE;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #D8F5E4;
+    }
+
+    .status-pill.dirty {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FDE68A;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .status-pill.dirty .status-dot {
+      background: #FBBF24;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #4AA875;
+      color: var(--white);
+      border-color: #4AA875;
+    }
+    .btn-primary:hover { background: #3B8D61; border-color: #3B8D61; }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--g-deep);
+      border-color: var(--g-border);
+    }
+    .btn-light:hover { background: var(--g-soft); border-color: var(--g-nat); }
+
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.28);
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--g-deep);
+      border-color: var(--g-border);
+    }
+    .btn-outline:hover { background: var(--g-soft); border-color: var(--g-nat); }
+
+    .btn-danger {
+      background: #FEF3F2;
+      color: var(--danger);
+      border-color: #FECDCA;
+    }
+    .btn-danger:hover { background: #FEE4E2; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    /* Layout */
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+
+    .admin-sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--g-border);
+      padding: 18px 14px;
+      position: sticky;
+      top: 62px;
+      height: calc(100vh - 62px);
+      overflow-y: auto;
+    }
+
+    .nav-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 8px;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink2);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .side-btn:hover {
+      background: var(--g-mist);
+      color: var(--g-deep);
+    }
+
+    .side-btn.active {
+      background: var(--g-soft);
+      color: var(--g-deep);
+      font-weight: 700;
+    }
+
+    .side-btn .badge-new {
+      margin-left: auto;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--g-nat);
+      color: var(--white);
+    }
+
+    .sidebar-tip {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 9px;
+      background: var(--g-mist);
+      border: 1px solid var(--g-border);
+      font-size: 0.78rem;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    .admin-main {
+      padding: 26px 32px 60px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    /* Section Header */
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      font-size: 1.45rem;
+      color: var(--g-deep);
+      margin-bottom: 4px;
+    }
+
+    .panel-header p {
+      color: var(--ink2);
+      font-size: 0.9rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--g-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(13, 59, 46, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--g-border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--g-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink2);
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #C8D7CE;
+      border-radius: 7px;
+      background: var(--white);
+      font-size: 0.9rem;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--g-nat);
+      box-shadow: 0 0 0 3px rgba(42, 122, 80, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 72px;
+      line-height: 1.55;
+    }
+
+    /* Language Switcher Tabs inside Editor */
+    .lang-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--g-soft);
+      border: 1px solid var(--g-border);
+      border-radius: 9px;
+      flex-wrap: wrap;
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .lang-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--g-border);
+      background: var(--white);
+      color: var(--ink2);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .lang-tab.active {
+      background: var(--g-deep);
+      border-color: var(--g-deep);
+      color: var(--white);
+    }
+
+    /* Image Picker Control */
+    .img-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border: 1px dashed #B8CCC0;
+      border-radius: 9px;
+      background: var(--g-mist);
+      flex-wrap: wrap;
+    }
+
+    .img-preview {
+      width: 112px;
+      height: 76px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #DCE7E1;
+      border: 1px solid var(--g-border);
+      flex-shrink: 0;
+    }
+
+    .img-preview.logo-prev {
+      object-fit: contain;
+      background: var(--white);
+      padding: 6px;
+    }
+
+    .img-picker-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+      min-width: 220px;
+    }
+
+    .img-picker-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .img-path-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: monospace;
+      word-break: break-all;
+    }
+
+    /* Slide Card Specifics */
+    .slide-thumb-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--g-deep);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .slide-card.disabled-slide {
+      opacity: 0.62;
+      border-style: dashed;
+    }
+
+    /* Product Selector Pills */
+    .prod-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .prod-tab {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--g-border);
+      background: var(--white);
+      color: var(--ink2);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .prod-tab.active {
+      background: var(--g-deep);
+      border-color: var(--g-deep);
+      color: var(--white);
+    }
+
+    /* Media Gallery Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .media-item {
+      background: var(--white);
+      border: 1px solid var(--g-border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-item img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      background: var(--g-mist);
+    }
+
+    .media-meta {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .media-name {
+      font-size: 0.76rem;
+      font-weight: 600;
+      word-break: break-all;
+      color: var(--ink);
+    }
+
+    .media-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #9CB8A8;
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      background: var(--g-mist);
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+      margin-bottom: 20px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: var(--g-soft);
+      border-color: var(--g-nat);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 500;
+      background: var(--g-deep);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 9px;
+      box-shadow: 0 12px 30px rgba(7, 36, 27, 0.28);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 420px;
+    }
+
+    .toast.show { display: flex; animation: fadeUp 0.25s ease; }
+    .toast.error { background: var(--danger); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gallery Picker Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 36, 27, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+
+    .modal-head {
+      background: var(--g-deep);
+      color: var(--white);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 { font-size: 1.05rem; }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    /* Live Preview Drawer Modal */
+    .preview-modal-box {
+      max-width: 1280px;
+      height: 90vh;
+    }
+
+    .preview-frame-wrap {
+      flex: 1;
+      background: #E6EFEA;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-frame-bar {
+      padding: 8px 16px;
+      background: var(--g-mist);
+      border-bottom: 1px solid var(--g-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-frame-wrap iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: var(--white);
+    }
+
+    .json-editor {
+      width: 100%;
+      min-height: 520px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 14px;
+      border: 1px solid #C8D7CE;
+      border-radius: 8px;
+      background: #0D1F18;
+      color: #E6F4EC;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--g-border);
+      }
+      .side-nav { flex-direction: row; flex-wrap: wrap; }
+      .admin-main { padding: 18px 16px 50px; }
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Toolbar -->
+  <header class="admin-header">
+    <div class="admin-brand">
+      <img src="assets/images/logo-dark.png" alt="FEECORE">
+      <div class="admin-brand-title">
+        <h1>FEECORE 官网可视化内容管理后台</h1>
+        <span>填表修改文案、上传替换图片、管理转盘轮播与产品规格，一键保存生效</span>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <div class="status-pill" id="save-status-pill">
+        <span class="status-dot"></span>
+        <span id="save-status-text">加载中...</span>
+      </div>
+      <button type="button" class="btn btn-ghost-light" id="btn-live-preview">实时预览官网</button>
+      <button type="button" class="btn btn-ghost-light" id="btn-export-json">导出备份 JSON</button>
+      <button type="button" class="btn btn-primary" id="btn-save-all">保存全部修改 (Ctrl+S)</button>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="nav-group-label">可视化编辑模块</div>
+      <nav class="side-nav" id="side-nav">
+        <button type="button" class="side-btn active" data-tab="rotary">首页 3D 转盘轮播 <span class="badge-new">常用</span></button>
+        <button type="button" class="side-btn" data-tab="leaf">首页叶片 6 点交互</button>
+        <button type="button" class="side-btn" data-tab="products">六大产品系列与规格</button>
+        <button type="button" class="side-btn" data-tab="home">首页文案与应用展示</button>
+        <button type="button" class="side-btn" data-tab="about">关于我们 (About Us)</button>
+        <button type="button" class="side-btn" data-tab="applications">应用领域 (Applications)</button>
+        <button type="button" class="side-btn" data-tab="contact">联系信息与页脚</button>
+        <button type="button" class="side-btn" data-tab="media">站点图片库上传</button>
+        <button type="button" class="side-btn" data-tab="json">原始 JSON / 导入导出</button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <strong>使用小贴士：</strong><br>
+        1. 点右上角<strong>「实时预览官网」</strong>可在保存后立即查看效果。<br>
+        2. 左侧随时切换编辑模块，改完后点<strong>「保存全部修改」</strong>写入 <code>content.json</code>。<br>
+        3. 所有图片支持直接上传，自动存入 <code>assets/images/</code>。
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main" id="admin-main">
+      <div class="empty-state">正在读取 content.json，请稍候...</div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Gallery Picker Modal -->
+  <div class="modal-overlay" id="gallery-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>从站点图片库选择图片</h3>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="close-gallery-modal">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:0.86rem; color:var(--ink2);">点击任意图片即可选用；也可以直接上传新图片：</span>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            + 上传新图片
+            <input type="file" id="gallery-modal-upload" accept="image/*" style="display:none;">
+          </label>
+        </div>
+        <div class="media-grid" id="gallery-modal-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Website Preview Modal -->
+  <div class="modal-overlay" id="preview-modal">
+    <div class="modal-box preview-modal-box">
+      <div class="modal-head">
+        <h3>官网实时预览</h3>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="close-preview-modal">关闭预览</button>
+      </div>
+      <div class="preview-frame-wrap">
+        <div class="preview-frame-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn active" data-page="index.html">首页 Home</button>
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="about.html">关于 About</button>
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="products.html">产品 Products</button>
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="applications.html">应用 Applications</button>
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="contact.html">联系 Contact</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-light btn-sm" id="reload-preview-btn">刷新预览</button>
+            <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">新窗口打开 ↗</a>
+          </div>
+        </div>
+        <iframe id="preview-iframe" src="index.html"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Direct Upload -->
+  <input type="file" id="direct-upload-input" accept="image/*" style="display:none;">
+
+  <script>
+    (function () {
+      "use strict";
+
+      let contentData = null;
+      let mediaImages = [];
+      let currentTab = "rotary";
+      let editLang = "en"; // Active language tab (en / ja / ko)
+      let activeProductCode = "RA";
+      let isDirty = false;
+      let serverOnline = false;
+      let directUploadCallback = null;
+      let galleryPickCallback = null;
+      let toastTimer = null;
+
+      const mainEl = document.getElementById("admin-main");
+      const saveStatusPill = document.getElementById("save-status-pill");
+      const saveStatusText = document.getElementById("save-status-text");
+      const toastEl = document.getElementById("toast");
+
+      function esc(val) {
+        return String(val == null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, isError) {
+        toastEl.textContent = msg;
+        toastEl.className = "toast show" + (isError ? " error" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.className = "toast";
+        }, 3400);
+      }
+
+      function setDirty(flag) {
+        isDirty = !!flag;
+        if (!contentData) return;
+        if (isDirty) {
+          saveStatusPill.className = "status-pill dirty";
+          saveStatusText.textContent = "有未保存的修改";
+        } else {
+          saveStatusPill.className = "status-pill";
+          saveStatusText.textContent = serverOnline
+            ? "已连接本地保存服务 · 已同步"
+            : "静态只读模式（可导出 JSON）";
+        }
+      }
+
+      function markDirty() {
+        setDirty(true);
+      }
+
+      function getDeep(obj, path) {
+        const parts = path.split(".");
+        let cur = obj;
+        for (let i = 0; i < parts.length; i++) {
+          if (cur == null) return "";
+          cur = cur[parts[i]];
+        }
+        return cur == null ? "" : cur;
+      }
+
+      function setDeep(obj, path, val) {
+        const parts = path.split(".");
+        let cur = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          const k = parts[i];
+          if (cur[k] == null || typeof cur[k] !== "object") cur[k] = {};
+          cur = cur[k];
+        }
+        cur[parts[parts.length - 1]] = val;
+      }
+
+      function copyEnToOtherLangs(targetObj, keys) {
+        if (!targetObj || !targetObj.en) return;
+        ["ja", "ko"].forEach(function (lg) {
+          if (!targetObj[lg]) targetObj[lg] = {};
+          keys.forEach(function (k) {
+            if (targetObj.en[k] !== undefined) {
+              targetObj[lg][k] = targetObj.en[k];
+            }
+          });
+        });
+        markDirty();
+      }
+
+      /* --------------------------------------------------------------------
+         API Calls
+         -------------------------------------------------------------------- */
+      async function loadInitialData() {
+        try {
+          const hRes = await fetch("api/health", { cache: "no-store" });
+          if (hRes.ok) {
+            const hj = await hRes.json();
+            serverOnline = !!(hj && hj.ok);
+          }
+        } catch (e) {
+          serverOnline = false;
+        }
+
+        try {
+          const cRes = await fetch("api/content", { cache: "no-store" });
+          if (cRes.ok) {
+            contentData = await cRes.json();
+          } else {
+            throw new Error("api/content failed");
+          }
+        } catch (e) {
+          try {
+            const fRes = await fetch("content.json?_t=" + Date.now(), { cache: "no-store" });
+            contentData = await fRes.json();
+          } catch (err) {
+            showToast("读取 content.json 失败，请确认本地服务已启动", true);
+            mainEl.innerHTML = '<div class="empty-state">无法加载 content.json，请在 feecore-website 目录运行 <code>python3 server.py</code> 后重试。</div>';
+            return;
+          }
+        }
+
+        await refreshMediaImages();
+        setDirty(false);
+        renderActiveTab();
+      }
+
+      async function refreshMediaImages() {
+        try {
+          const r = await fetch("api/images", { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && Array.isArray(j.images)) {
+              mediaImages = j.images;
+              return;
+            }
+          }
+        } catch (e) {}
+        // Fallback list from site images + rotary slides
+        const set = {};
+        const add = function (p) { if (p) set[p] = { filename: p.split("/").pop(), path: p, sizeKB: "" }; };
+        if (contentData && contentData.site && contentData.site.images) {
+          Object.values(contentData.site.images).forEach(add);
+        }
+        if (contentData && Array.isArray(contentData.rotarySlides)) {
+          contentData.rotarySlides.forEach(function (s) { add(s.image); });
+        }
+        mediaImages = Object.values(set);
+      }
+
+      async function saveAllContent() {
+        if (!contentData) return;
+        if (!serverOnline) {
+          downloadJsonBackup();
+          showToast("当前未连接 server.py，已为你下载 content.json，请手动覆盖 feecore-website/content.json", true);
+          return;
+        }
+        saveStatusText.textContent = "正在保存...";
+        try {
+          const res = await fetch("api/content", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(contentData)
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || "保存失败");
+          contentData.updatedAt = json.updatedAt;
+          setDirty(false);
+          showToast("保存成功！已写入 content.json，官网刷新后立即生效");
+          refreshPreviewFrameIfOpen();
+        } catch (err) {
+          setDirty(true);
+          showToast("保存失败：" + err.message, true);
+        }
+      }
+
+      function downloadJsonBackup() {
+        if (!contentData) return;
+        const blob = new Blob([JSON.stringify(contentData, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "content.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function uploadImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file) return reject(new Error("未选择文件"));
+          if (!serverOnline) {
+            return reject(new Error("未连接本地上传服务，请用 python3 server.py 启动"));
+          }
+          const reader = new FileReader();
+          reader.onload = async function () {
+            try {
+              const res = await fetch("api/upload-image", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ filename: file.name, dataUrl: reader.result })
+              });
+              const json = await res.json();
+              if (!res.ok || !json.ok) throw new Error(json.error || "上传失败");
+              await refreshMediaImages();
+              showToast("图片已上传：" + json.path);
+              resolve(json.path);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          reader.onerror = function () { reject(new Error("读取文件失败")); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         Reusable UI Widgets
+         -------------------------------------------------------------------- */
+      function renderLangBar(onCopyCallbackHtml) {
+        return (
+          '<div class="lang-tabs-bar">' +
+            '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+              '<span style="font-size:0.82rem; font-weight:700; color:var(--g-deep);">当前编辑语言：</span>' +
+              '<div class="lang-tabs">' +
+                '<button type="button" class="lang-tab ' + (editLang === "en" ? "active" : "") + '" data-edit-lang="en">English (EN)</button>' +
+                '<button type="button" class="lang-tab ' + (editLang === "ja" ? "active" : "") + '" data-edit-lang="ja">日本語 (JA)</button>' +
+                '<button type="button" class="lang-tab ' + (editLang === "ko" ? "active" : "") + '" data-edit-lang="ko">한국어 (KO)</button>' +
+              '</div>' +
+            '</div>' +
+            (editLang !== "en"
+              ? '<span style="font-size:0.8rem; color:var(--ink2);">提示：如日/韩内容暂不需要单独写，可点击卡片上的「用英文覆盖本卡日/韩」一键同步。</span>'
+              : '') +
+          '</div>'
+        );
+      }
+
+      function bindLangTabs() {
+        mainEl.querySelectorAll("[data-edit-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            editLang = btn.getAttribute("data-edit-lang");
+            renderActiveTab();
+          });
+        });
+      }
+
+      function bindPathInputs() {
+        mainEl.querySelectorAll("[data-bind-path]").forEach(function (el) {
+          const path = el.getAttribute("data-bind-path");
+          const val = getDeep(contentData, path);
+          if (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT") {
+            el.value = val;
+            el.addEventListener("input", function () {
+              const v = el.type === "number" ? parseFloat(el.value) : el.value;
+              setDeep(contentData, path, v);
+              markDirty();
+              const prevPathEl = el.closest(".img-picker-box") && el.closest(".img-picker-box").querySelector(".img-path-text");
+              if (prevPathEl) prevPathEl.textContent = el.value;
+              const prevImg = el.closest(".img-picker-box") && el.closest(".img-picker-box").querySelector(".img-preview");
+              if (prevImg && el.value) prevImg.src = el.value + "?t=" + Date.now();
+            });
+          }
+        });
+      }
+
+      function bindImagePickers() {
+        mainEl.querySelectorAll("[data-img-upload]").forEach(function (btn) {
+          const path = btn.getAttribute("data-img-upload");
+          btn.addEventListener("click", function () {
+            triggerDirectUpload(function (newPath) {
+              setDeep(contentData, path, newPath);
+              markDirty();
+              renderActiveTab();
+            });
+          });
+        });
+
+        mainEl.querySelectorAll("[data-img-pick]").forEach(function (btn) {
+          const path = btn.getAttribute("data-img-pick");
+          btn.addEventListener("click", function () {
+            openGalleryModal(function (pickedPath) {
+              setDeep(contentData, path, pickedPath);
+              markDirty();
+              renderActiveTab();
+            });
+          });
+        });
+      }
+
+      function imgPickerHtml(label, path, isLogo) {
+        const curVal = getDeep(contentData, path);
+        return (
+          '<div class="field field-full">' +
+            '<label>' + esc(label) + '</label>' +
+            '<div class="img-picker-box">' +
+              '<img src="' + esc(curVal) + '?t=' + Date.now() + '" class="img-preview' + (isLogo ? " logo-prev" : "") + '" alt="preview">' +
+              '<div class="img-picker-controls">' +
+                '<div class="img-picker-btns">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-img-upload="' + esc(path) + '">上传新图片</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-img-pick="' + esc(path) + '">从图片库选择</button>' +
+                '</div>' +
+                '<input type="text" data-bind-path="' + esc(path) + '" placeholder="assets/images/...">' +
+                '<span class="img-path-text">' + esc(curVal) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function triggerDirectUpload(cb) {
+        directUploadCallback = cb;
+        const inp = document.getElementById("direct-upload-input");
+        inp.value = "";
+        inp.click();
+      }
+
+      function openGalleryModal(cb) {
+        galleryPickCallback = cb;
+        renderGalleryModalGrid();
+        document.getElementById("gallery-modal").classList.add("open");
+      }
+
+      function renderGalleryModalGrid() {
+        const grid = document.getElementById("gallery-modal-grid");
+        if (!mediaImages.length) {
+          grid.innerHTML = '<p style="color:var(--muted);">图片库为空，请点击右上角上传图片。</p>';
+          return;
+        }
+        grid.innerHTML = mediaImages.map(function (item) {
+          return (
+            '<div class="media-item" style="cursor:pointer;" data-pick-path="' + esc(item.path) + '">' +
+              '<img src="' + esc(item.path) + '?t=' + Date.now() + '" alt="' + esc(item.filename) + '">' +
+              '<div class="media-meta">' +
+                '<div class="media-name">' + esc(item.filename) + '</div>' +
+                '<div class="media-sub"><span>' + esc(item.sizeKB ? item.sizeKB + " KB" : "") + '</span><span style="color:var(--g-nat);font-weight:700;">选用</span></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-pick-path]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            const picked = el.getAttribute("data-pick-path");
+            document.getElementById("gallery-modal").classList.remove("open");
+            if (galleryPickCallback) galleryPickCallback(picked);
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         Render Each Module Panel
+         -------------------------------------------------------------------- */
+      function renderActiveTab() {
+        if (!contentData) return;
+        if (currentTab === "rotary") renderRotaryEditor();
+        else if (currentTab === "leaf") renderLeafEditor();
+        else if (currentTab === "products") renderProductsEditor();
+        else if (currentTab === "home") renderHomeEditor();
+        else if (currentTab === "about") renderAboutEditor();
+        else if (currentTab === "applications") renderApplicationsEditor();
+        else if (currentTab === "contact") renderContactEditor();
+        else if (currentTab === "media") renderMediaLibrary();
+        else if (currentTab === "json") renderRawJsonEditor();
+      }
+
+      // 1. ROTARY CAROUSEL EDITOR
+      function renderRotaryEditor() {
+        const slides = contentData.rotarySlides || [];
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>首页 3D 转盘轮播管理（' + slides.length + ' 张照片）</h2>' +
+              '<p>在这里可以新增、删除、上下排序转盘照片，直接上传本地图片或从图库选择，并为每张照片编辑右侧独立讲解内容。</p>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" id="btn-add-slide">+ 新增一张转盘图片</button>' +
+          '</div>' +
+          renderLangBar();
+
+        slides.forEach(function (slide, idx) {
+          const p = "rotarySlides." + idx;
+          const l = editLang;
+          html +=
+            '<div class="card ' + (slide.enabled === false ? "disabled-slide" : "") + '">' +
+              '<div class="card-head">' +
+                '<div class="card-title">' +
+                  '<span class="slide-thumb-badge">' + (idx + 1) + '</span>' +
+                  '<span>照片 #' + (idx + 1) + ' — ' + esc((slide[l] && slide[l].title) || (slide.en && slide.en.title) || "未命名") + '</span>' +
+                '</div>' +
+                '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                  '<label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; cursor:pointer;">' +
+                    '<input type="checkbox" data-slide-toggle="' + idx + '" ' + (slide.enabled !== false ? "checked" : "") + '> 启用展示' +
+                  '</label>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-slide-up="' + idx + '" ' + (idx === 0 ? "disabled" : "") + '>↑ 上移</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-slide-down="' + idx + '" ' + (idx === slides.length - 1 ? "disabled" : "") + '>↓ 下移</button>' +
+                  '<button type="button" class="btn btn-light btn-sm" data-slide-copy="' + idx + '">用英文覆盖日/韩</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-slide-del="' + idx + '">删除</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="form-grid" style="margin-bottom:14px;">' +
+                imgPickerHtml("轮播照片（支持直接上传或从图库选择）", p + ".image", false) +
+                '<div class="field field-full">' +
+                  '<label>图片描述（无障碍 alt 文本）</label>' +
+                  '<input type="text" data-bind-path="' + p + '.alt">' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="form-grid">' +
+                '<div class="field">' +
+                  '<label>顶部分类标签（如：01 · Agronomic Origin）</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.tag">' +
+                '</div>' +
+                '<div class="field">' +
+                  '<label>照片底部短标题（如：Cultivation）</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.short">' +
+                '</div>' +
+                '<div class="field field-full">' +
+                  '<label>右侧独立讲解标题</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.title">' +
+                '</div>' +
+                '<div class="field field-full">' +
+                  '<label>右侧独立详细讲解</label>' +
+                  '<textarea rows="3" data-bind-path="' + p + '.' + l + '.desc"></textarea>' +
+                '</div>' +
+                '<div class="field field-full">' +
+                  '<label>核心亮点 1</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.h1">' +
+                '</div>' +
+                '<div class="field field-full">' +
+                  '<label>核心亮点 2</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.h2">' +
+                '</div>' +
+                '<div class="field field-full">' +
+                  '<label>核心亮点 3</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.h3">' +
+                '</div>' +
+                '<div class="field">' +
+                  '<label>行动按钮文字</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.cta">' +
+                '</div>' +
+                '<div class="field">' +
+                  '<label>行动按钮链接（如：products.html 或 contact.html?type=sample）</label>' +
+                  '<input type="text" data-bind-path="' + p + '.' + l + '.href">' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+
+        document.getElementById("btn-add-slide").addEventListener("click", function () {
+          const num = slides.length + 1;
+          const newId = "s" + Date.now();
+          const makeLangObj = function (tag, short, title, desc, h1, h2, h3, cta, href) {
+            return { tag, short, title, desc, h1, h2, h3, cta, href };
+          };
+          slides.push({
+            id: newId,
+            enabled: true,
+            image: "assets/images/stevia-leaves-macro.jpg",
+            alt: "FEECORE steviol glycoside showcase",
+            en: makeLangObj(
+              "0" + num + " · Showcase",
+              "New Highlight",
+              "New Steviol Glycoside Capability",
+              "Add your B2B corporate explanation for this photo here.",
+              "Key highlight point 1",
+              "Key highlight point 2",
+              "Key highlight point 3",
+              "Learn More",
+              "about.html"
+            ),
+            ja: makeLangObj(
+              "0" + num + " · ショーケース",
+              "新ハイライト",
+              "新しい紹介タイトル",
+              "この写真に対応するB2B紹介文を入力してください。",
+              "ハイライト1",
+              "ハイライト2",
+              "ハイライト3",
+              "詳細を見る",
+              "about.html"
+            ),
+            ko: makeLangObj(
+              "0" + num + " · 쇼케이스",
+              "새 하이라이트",
+              "새 소개 제목",
+              "이 사진에 대한 B2B 상세 설명을 입력해 주세요.",
+              "핵심 포인트 1",
+              "핵심 포인트 2",
+              "핵심 포인트 3",
+              "자세히 보기",
+              "about.html"
+            )
+          });
+          markDirty();
+          renderRotaryEditor();
+          showToast("已添加第 " + num + " 张转盘照片，请上传图片并编辑文字");
+        });
+
+        mainEl.querySelectorAll("[data-slide-toggle]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const i = parseInt(cb.getAttribute("data-slide-toggle"), 10);
+            slides[i].enabled = cb.checked;
+            markDirty();
+            renderRotaryEditor();
+          });
+        });
+
+        mainEl.querySelectorAll("[data-slide-up]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-slide-up"), 10);
+            if (i > 0) {
+              const tmp = slides[i - 1];
+              slides[i - 1] = slides[i];
+              slides[i] = tmp;
+              markDirty();
+              renderRotaryEditor();
+            }
+          });
+        });
+
+        mainEl.querySelectorAll("[data-slide-down]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-slide-down"), 10);
+            if (i < slides.length - 1) {
+              const tmp = slides[i + 1];
+              slides[i + 1] = slides[i];
+              slides[i] = tmp;
+              markDirty();
+              renderRotaryEditor();
+            }
+          });
+        });
+
+        mainEl.querySelectorAll("[data-slide-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-slide-copy"), 10);
+            copyEnToOtherLangs(slides[i], ["tag", "short", "title", "desc", "h1", "h2", "h3", "cta", "href"]);
+            renderRotaryEditor();
+            showToast("已将第 " + (i + 1) + " 张的英文同步覆盖到日/韩");
+          });
+        });
+
+        mainEl.querySelectorAll("[data-slide-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (slides.length <= 1) {
+              showToast("转盘至少保留 1 张图片", true);
+              return;
+            }
+            const i = parseInt(btn.getAttribute("data-slide-del"), 10);
+            if (confirm("确定删除第 " + (i + 1) + " 张转盘图片吗？")) {
+              slides.splice(i, 1);
+              markDirty();
+              renderRotaryEditor();
+            }
+          });
+        });
+      }
+
+      // 2. LEAF EXPLORER EDITOR
+      function renderLeafEditor() {
+        const list = contentData.leafExplorer || [];
+        const l = editLang;
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>首页甜叶菊叶片 6 点交互配置</h2>' +
+              '<p>更换首页右侧甜叶菊主图，并修改 RA / RM / SG / GSG / STV / RD 六个叶片提示点的位置坐标与弹出成分说明。</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">甜叶菊叶片背景主图</div></div>' +
+            imgPickerHtml("叶片背景图（建议 4:3 高清横图）", "site.images.heroLeaf", false) +
+          '</div>' +
+          renderLangBar();
+
+        list.forEach(function (item, idx) {
+          const p = "leafExplorer." + idx;
+          html +=
+            '<div class="card">' +
+              '<div class="card-head">' +
+                '<div class="card-title"><span class="slide-thumb-badge">' + esc(item.code) + '</span><span>' + esc((item[l] && item[l].name) || item.code) + '</span></div>' +
+                '<button type="button" class="btn btn-light btn-sm" data-leaf-copy="' + idx + '">用英文覆盖日/韩</button>' +
+              '</div>' +
+              '<div class="form-grid-3" style="margin-bottom:12px;">' +
+                '<div class="field"><label>水平位置 X（%）</label><input type="number" step="0.5" data-bind-path="' + p + '.x"></div>' +
+                '<div class="field"><label>垂直位置 Y（%）</label><input type="number" step="0.5" data-bind-path="' + p + '.y"></div>' +
+                '<div class="field"><label>浮标弹出方向</label>' +
+                  '<select data-bind-path="' + p + '.calloutPos">' +
+                    '<option value="right">右侧 (right)</option>' +
+                    '<option value="left">左侧 (left)</option>' +
+                    '<option value="top">上方 (top)</option>' +
+                    '<option value="bottom">下方 (bottom)</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid-3" style="margin-bottom:12px;">' +
+                '<div class="field"><label>指标 1 显示值（如 ≥95% – 99%）</label><input type="text" data-bind-path="' + p + '.m1Val"></div>' +
+                '<div class="field"><label>指标 1 进度条（%）</label><input type="number" min="0" max="100" data-bind-path="' + p + '.m1Pct"></div>' +
+                '<div class="field"><label>指标 2 显示值（如 150× – 200×）</label><input type="text" data-bind-path="' + p + '.m2Val"></div>' +
+              '</div>' +
+              '<div class="form-grid">' +
+                '<div class="field"><label>成分短名（叶面浮标）</label><input type="text" data-bind-path="' + p + '.' + l + '.short"></div>' +
+                '<div class="field"><label>成分分类标签</label><input type="text" data-bind-path="' + p + '.' + l + '.tag"></div>' +
+                '<div class="field field-full"><label>成分名称</label><input type="text" data-bind-path="' + p + '.' + l + '.name"></div>' +
+                '<div class="field field-full"><label>成分简介</label><textarea rows="2" data-bind-path="' + p + '.' + l + '.desc"></textarea></div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+        mainEl.querySelectorAll("[data-leaf-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-leaf-copy"), 10);
+            copyEnToOtherLangs(list[i], []);
+            list[i].ja = Object.assign({}, list[i].en);
+            list[i].ko = Object.assign({}, list[i].en);
+            renderLeafEditor();
+            showToast("已同步到日/韩");
+          });
+        });
+      }
+
+      // 3. SIX PRODUCTS EDITOR
+      function renderProductsEditor() {
+        const products = contentData.products || [];
+        const prodIdx = Math.max(0, products.findIndex(function (p) { return p.code === activeProductCode; }));
+        const prod = products[prodIdx];
+        const l = editLang;
+        const pPath = "products." + prodIdx;
+
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>六大产品系列与 TDS 技术规格</h2>' +
+              '<p>修改任一产品系列的图片、纯度、甜度、溶解性、应用范围及 TDS 弹窗参数，首页与产品页将同步更新。</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="prod-tabs">' +
+            products.map(function (pr) {
+              return '<button type="button" class="prod-tab ' + (pr.code === prod.code ? "active" : "") + '" data-prod-code="' + esc(pr.code) + '">' + esc(pr.code) + ' — ' + esc((pr[l] && pr[l].tag) || pr.code) + '</button>';
+            }).join("") +
+          '</div>' +
+          renderLangBar();
+
+        if (prod) {
+          const homeP = "pages." + l + ".home";
+          const tdsP = pPath + "." + l + ".tds";
+          html +=
+            '<div class="card">' +
+              '<div class="card-head">' +
+                '<div class="card-title">基础参数与产品图片（' + esc(prod.code) + '）</div>' +
+                '<button type="button" class="btn btn-light btn-sm" id="btn-copy-prod">用英文覆盖本产品日/韩</button>' +
+              '</div>' +
+              '<div class="form-grid" style="margin-bottom:14px;">' +
+                imgPickerHtml("产品展示图片", pPath + ".image", false) +
+                '<div class="field"><label>产品分类筛选</label>' +
+                  '<select data-bind-path="' + pPath + '.category">' +
+                    '<option value="benchmark">High-Purity & Industrial (RA, SG, STV)</option>' +
+                    '<option value="clean-taste">Next-Gen Clean Taste (RM, RD)</option>' +
+                    '<option value="solubility">High-Solubility (GSG)</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid-3">' +
+                '<div class="field"><label>HPLC 纯度标注</label><input type="text" data-bind-path="' + pPath + '.hplcText"></div>' +
+                '<div class="field"><label>甜度倍数文本</label><input type="text" data-bind-path="' + pPath + '.sweetnessText"></div>' +
+                '<div class="field"><label>甜度换算系数（用于计算器）</label><input type="number" data-bind-path="' + pPath + '.sweetnessFactor"></div>' +
+                '<div class="field"><label>HPLC 纯度参考（%）</label><input type="number" min="0" max="100" data-bind-path="' + pPath + '.purityPct"></div>' +
+                '<div class="field"><label>甜度/溶解度进度条（%）</label><input type="number" min="0" max="100" data-bind-path="' + pPath + '.potencyPct"></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-head"><div class="card-title">产品文案（' + esc(editLang.toUpperCase()) + '）</div></div>' +
+              '<div class="form-grid">' +
+                '<div class="field"><label>系列角标（Tag）</label><input type="text" data-bind-path="' + pPath + '.' + l + '.tag"></div>' +
+                '<div class="field"><label>产品系列名称</label><input type="text" data-bind-path="' + pPath + '.' + l + '.title"></div>' +
+                '<div class="field field-full"><label>商业等级说明（Grades）</label><input type="text" data-bind-path="' + pPath + '.' + l + '.grades"></div>' +
+                '<div class="field field-full"><label>产品详细描述</label><textarea rows="3" data-bind-path="' + pPath + '.' + l + '.desc"></textarea></div>' +
+                '<div class="field field-full"><label>主要应用领域</label><input type="text" data-bind-path="' + pPath + '.' + l + '.apps"></div>' +
+                '<div class="field field-full"><label>感官特征（Sensory）</label><input type="text" data-bind-path="' + pPath + '.' + l + '.sensory"></div>' +
+                (prod.code === "GSG"
+                  ? '<div class="field field-full"><label>水溶性说明</label><input type="text" data-bind-path="' + pPath + '.' + l + '.sol"></div><div class="field field-full"><label>稳定性说明</label><input type="text" data-bind-path="' + pPath + '.' + l + '.stab"></div>'
+                  : '<div class="field field-full"><label>水溶性说明</label><input type="text" data-bind-path="' + pPath + '.' + l + '.sol"></div>') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-head"><div class="card-title">TDS 技术规格弹窗详细参数（' + esc(editLang.toUpperCase()) + '）</div></div>' +
+              '<div class="form-grid">' +
+                '<div class="field"><label>HPLC 含量说明</label><input type="text" data-bind-path="' + tdsP + '.assay"></div>' +
+                '<div class="field"><label>甜度说明</label><input type="text" data-bind-path="' + tdsP + '.sweetness"></div>' +
+                '<div class="field"><label>外观</label><input type="text" data-bind-path="' + tdsP + '.appearance"></div>' +
+                '<div class="field"><label>水分（LOD）</label><input type="text" data-bind-path="' + tdsP + '.moisture"></div>' +
+                '<div class="field"><label>灼烧残渣（Ash）</label><input type="text" data-bind-path="' + tdsP + '.ash"></div>' +
+                '<div class="field"><label>热稳定性与 pH 稳定性</label><input type="text" data-bind-path="' + tdsP + '.phStability"></div>' +
+                '<div class="field field-full"><label>重金属限量</label><input type="text" data-bind-path="' + tdsP + '.heavyMetals"></div>' +
+                '<div class="field field-full"><label>微生物指标</label><input type="text" data-bind-path="' + tdsP + '.microbiology"></div>' +
+                '<div class="field field-full"><label>法规合规状态</label><input type="text" data-bind-path="' + tdsP + '.regulatory"></div>' +
+                '<div class="field"><label>B2B 包装规格</label><input type="text" data-bind-path="' + tdsP + '.packaging"></div>' +
+                '<div class="field"><label>储存条件与保质期</label><input type="text" data-bind-path="' + tdsP + '.storage"></div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+
+        mainEl.querySelectorAll("[data-prod-code]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeProductCode = btn.getAttribute("data-prod-code");
+            renderProductsEditor();
+          });
+        });
+
+        const copyBtn = document.getElementById("btn-copy-prod");
+        if (copyBtn && prod) {
+          copyBtn.addEventListener("click", function () {
+            ["ja", "ko"].forEach(function (lg) {
+              prod[lg] = JSON.parse(JSON.stringify(prod.en));
+            });
+            markDirty();
+            renderProductsEditor();
+            showToast("已将 " + prod.code + " 英文内容覆盖到日/韩");
+          });
+        }
+      }
+
+      // 4. HOME PAGE COPY & IMAGES EDITOR
+      function renderHomeEditor() {
+        const l = editLang;
+        const h = "pages." + l + ".home";
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>首页核心文案与展示图片</h2>' +
+              '<p>编辑首页主视觉标题、简介、应用展示图片、品质保障与底部行动号召。</p>' +
+            '</div>' +
+          '</div>' +
+          renderLangBar() +
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">Hero 主视觉文案（' + esc(l.toUpperCase()) + '）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field"><label>顶部徽章文字</label><input type="text" data-bind-path="' + h + '.badge"></div>' +
+              '<div class="field"><label>合规标签 1</label><input type="text" data-bind-path="' + h + '.comp_fda"></div>' +
+              '<div class="field field-full"><label>主标题 H1（支持 &lt;br&gt; 换行与 &lt;span&gt; 高亮）</label><input type="text" data-bind-path="' + h + '.h1"></div>' +
+              '<div class="field field-full"><label>主副标题简介</label><textarea rows="3" data-bind-path="' + h + '.lead"></textarea></div>' +
+              '<div class="field"><label>主按钮 1 文字</label><input type="text" data-bind-path="' + h + '.cta_explore"></div>' +
+              '<div class="field"><label>主按钮 2 文字</label><input type="text" data-bind-path="' + h + '.cta_samples"></div>' +
+              '<div class="field"><label>合规标签 2</label><input type="text" data-bind-path="' + h + '.comp_hc"></div>' +
+              '<div class="field"><label>合规标签 3</label><input type="text" data-bind-path="' + h + '.comp_eu"></div>' +
+              '<div class="field"><label>合规标签 4</label><input type="text" data-bind-path="' + h + '.comp_hplc"></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">首页核心展示图片</div></div>' +
+            '<div class="form-grid">' +
+              imgPickerHtml("关于我们配图 1（种植）", "site.images.aboutCultivation", false) +
+              imgPickerHtml("关于我们配图 2（HPLC 实验室）", "site.images.aboutLabHplc", false) +
+              imgPickerHtml("品质保障区配图", "site.images.aboutQualityLab", false) +
+              imgPickerHtml("应用展示图 1（饮料）", "site.images.appBeverages", false) +
+              imgPickerHtml("应用展示图 2（乳制品）", "site.images.appDairy", false) +
+              imgPickerHtml("应用展示图 3（烘焙糖果）", "site.images.appBakery", false) +
+              imgPickerHtml("应用展示图 4（营养与复配）", "site.images.appNutrition", false) +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">底部 CTA 与转盘区标题（' + esc(l.toUpperCase()) + '）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field field-full"><label>关于我们区块主标题</label><input type="text" data-bind-path="' + h + '.about_h2"></div>' +
+              '<div class="field field-full"><label>转盘提示文字</label><input type="text" data-bind-path="' + h + '.rotary_hint"></div>' +
+              '<div class="field field-full"><label>应用展示区块标题</label><input type="text" data-bind-path="' + h + '.app_h2"></div>' +
+              '<div class="field field-full"><label>品质保障区块标题</label><input type="text" data-bind-path="' + h + '.qa_h2"></div>' +
+              '<div class="field field-full"><label>底部 CTA 标题</label><input type="text" data-bind-path="' + h + '.cta_h2"></div>' +
+              '<div class="field field-full"><label>底部 CTA 说明</label><textarea rows="2" data-bind-path="' + h + '.cta_p"></textarea></div>' +
+              '<div class="field"><label>底部 CTA 按钮 1</label><input type="text" data-bind-path="' + h + '.cta_btn1"></div>' +
+              '<div class="field"><label>底部 CTA 按钮 2</label><input type="text" data-bind-path="' + h + '.cta_btn2"></div>' +
+            '</div>' +
+          '</div>';
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+      }
+
+      // 5. ABOUT US PAGE EDITOR
+      function renderAboutEditor() {
+        const l = editLang;
+        const a = "pages." + l + ".about";
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>关于我们（About Us）页面内容</h2>' +
+              '<p>编辑公司简介、四阶段种植与质控流程图片及说明、全球三大市场合规支持内容。</p>' +
+            '</div>' +
+          '</div>' +
+          renderLangBar() +
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">公司简介与数字指标（' + esc(l.toUpperCase()) + '）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field field-full"><label>页面主标题</label><input type="text" data-bind-path="' + a + '.h1"></div>' +
+              '<div class="field field-full"><label>页面副标题</label><textarea rows="2" data-bind-path="' + a + '.lead"></textarea></div>' +
+              '<div class="field field-full"><label>Who We Are 标题</label><input type="text" data-bind-path="' + a + '.who_h2"></div>' +
+              '<div class="field field-full"><label>公司介绍第一段</label><textarea rows="3" data-bind-path="' + a + '.who_p1"></textarea></div>' +
+              '<div class="field field-full"><label>公司介绍第二段</label><textarea rows="3" data-bind-path="' + a + '.who_p2"></textarea></div>' +
+              '<div class="field field-full"><label>公司介绍第三段</label><textarea rows="3" data-bind-path="' + a + '.who_p3"></textarea></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">四阶段供应链流程（图片 + 文案）</div></div>' +
+            '<div class="form-grid">' +
+              imgPickerHtml("阶段 01 图片（农业种植）", "site.images.aboutProcess1", false) +
+              imgPickerHtml("阶段 02 图片（水提工艺）", "site.images.aboutProcess2", false) +
+              imgPickerHtml("阶段 03 图片（纯化结晶）", "site.images.aboutProcess3", false) +
+              imgPickerHtml("阶段 04 图片（分析放行）", "site.images.aboutProcess4", false) +
+              '<div class="field"><label>阶段 01 标题</label><input type="text" data-bind-path="' + a + '.st1_title"></div>' +
+              '<div class="field"><label>阶段 02 标题</label><input type="text" data-bind-path="' + a + '.st2_title"></div>' +
+              '<div class="field"><label>阶段 03 标题</label><input type="text" data-bind-path="' + a + '.st3_title"></div>' +
+              '<div class="field"><label>阶段 04 标题</label><input type="text" data-bind-path="' + a + '.st4_title"></div>' +
+              '<div class="field field-full"><label>阶段 01 说明</label><textarea rows="2" data-bind-path="' + a + '.st1_desc"></textarea></div>' +
+              '<div class="field field-full"><label>阶段 02 说明</label><textarea rows="2" data-bind-path="' + a + '.st2_desc"></textarea></div>' +
+              '<div class="field field-full"><label>阶段 03 说明</label><textarea rows="2" data-bind-path="' + a + '.st3_desc"></textarea></div>' +
+              '<div class="field field-full"><label>阶段 04 说明</label><textarea rows="2" data-bind-path="' + a + '.st4_desc"></textarea></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">分析实验室与全球法规合规文案</div></div>' +
+            '<div class="form-grid">' +
+              imgPickerHtml("QC 实验室主图", "site.images.aboutQcMain", false) +
+              imgPickerHtml("QC 玻璃器皿副图", "site.images.aboutQcSub", false) +
+              '<div class="field field-full"><label>质控标题</label><input type="text" data-bind-path="' + a + '.qc_h2"></div>' +
+              '<div class="field field-full"><label>质控简介</label><textarea rows="3" data-bind-path="' + a + '.qc_p"></textarea></div>' +
+              '<div class="field"><label>美国市场卡片标题</label><input type="text" data-bind-path="' + a + '.reg1_title"></div>' +
+              '<div class="field"><label>加拿大市场卡片标题</label><input type="text" data-bind-path="' + a + '.reg2_title"></div>' +
+              '<div class="field"><label>全球市场卡片标题</label><input type="text" data-bind-path="' + a + '.reg3_title"></div>' +
+            '</div>' +
+          '</div>';
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+      }
+
+      // 6. APPLICATIONS EDITOR
+      function renderApplicationsEditor() {
+        const l = editLang;
+        const ap = "pages." + l + ".applications";
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>应用领域（Applications）页面内容</h2>' +
+              '<p>编辑饮料、乳品植物基、烘焙糖果、营养复配四大应用领域的图片、标题与配方选型指南。</p>' +
+            '</div>' +
+          '</div>' +
+          renderLangBar() +
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">页面横幅文案</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field field-full"><label>主标题</label><input type="text" data-bind-path="' + ap + '.h1"></div>' +
+              '<div class="field field-full"><label>副标题</label><textarea rows="2" data-bind-path="' + ap + '.lead"></textarea></div>' +
+            '</div>' +
+          '</div>';
+
+        const sectors = [
+          { key: "s1", name: "01 · 饮料与即饮（RTD）", imgPath: "site.images.appBeverages" },
+          { key: "s2", name: "02 · 乳制品与植物基", imgPath: "site.images.appDairy" },
+          { key: "s3", name: "03 · 烘焙与糖果", imgPath: "site.images.appBakery" },
+          { key: "s4", name: "04 · 营养品、糖浆与复配", imgPath: "site.images.appNutrition" }
+        ];
+        sectors.forEach(function (s) {
+          html +=
+            '<div class="card">' +
+              '<div class="card-head"><div class="card-title">' + esc(s.name) + '</div></div>' +
+              '<div class="form-grid">' +
+                imgPickerHtml("行业展示图片", s.imgPath, false) +
+                '<div class="field field-full"><label>领域标题</label><input type="text" data-bind-path="' + ap + '.' + s.key + '_title"></div>' +
+                '<div class="field field-full"><label>领域详细介绍</label><textarea rows="3" data-bind-path="' + ap + '.' + s.key + '_desc"></textarea></div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+      }
+
+      // 7. CONTACT & GLOBAL FOOTER EDITOR
+      function renderContactEditor() {
+        const l = editLang;
+        const ct = "pages." + l + ".contact";
+        const cm = "site.languages." + l + ".common";
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>联系信息、邮箱与全站页脚设置</h2>' +
+              '<p>在这里修改全站联系邮箱、导航与页脚文案、版权声明及口号。</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">核心联系邮箱（全站同步生效）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field"><label>北美商务询价邮箱（sales）</label><input type="text" data-bind-path="site.contactEmails.sales"></div>' +
+              '<div class="field"><label>研发样品申请邮箱（samples）</label><input type="text" data-bind-path="site.contactEmails.samples"></div>' +
+              '<div class="field"><label>国际出口供应邮箱（export）</label><input type="text" data-bind-path="site.contactEmails.export"></div>' +
+              '<div class="field"><label>质量与法规咨询邮箱（qa）</label><input type="text" data-bind-path="site.contactEmails.qa"></div>' +
+            '</div>' +
+          '</div>' +
+
+          renderLangBar() +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">联系页商务处与表单文案（' + esc(l.toUpperCase()) + '）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field field-full"><label>页面主标题</label><input type="text" data-bind-path="' + ct + '.h1"></div>' +
+              '<div class="field field-full"><label>页面副标题</label><textarea rows="2" data-bind-path="' + ct + '.lead"></textarea></div>' +
+              '<div class="field"><label>北美商务处标题</label><input type="text" data-bind-path="' + ct + '.d1_title"></div>' +
+              '<div class="field"><label>国际出口与法规处标题</label><input type="text" data-bind-path="' + ct + '.d2_title"></div>' +
+              '<div class="field field-full"><label>北美商务处说明</label><textarea rows="2" data-bind-path="' + ct + '.d1_p"></textarea></div>' +
+              '<div class="field field-full"><label>国际出口与法规处说明</label><textarea rows="2" data-bind-path="' + ct + '.d2_p"></textarea></div>' +
+              '<div class="field field-full"><label>表单标题</label><input type="text" data-bind-path="' + ct + '.form_h2"></div>' +
+              '<div class="field field-full"><label>表单说明</label><textarea rows="2" data-bind-path="' + ct + '.form_p"></textarea></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">顶部状态栏与全站页脚（' + esc(l.toUpperCase()) + '）</div></div>' +
+            '<div class="form-grid">' +
+              '<div class="field field-full"><label>顶部供应区域提示</label><input type="text" data-bind-path="' + cm + '.utility_region"></div>' +
+              '<div class="field field-full"><label>导航栏主按钮文字</label><input type="text" data-bind-path="' + cm + '.cta_header"></div>' +
+              '<div class="field field-full"><label>页脚品牌简介</label><textarea rows="2" data-bind-path="' + cm + '.footer_desc"></textarea></div>' +
+              '<div class="field field-full"><label>页脚版权信息</label><input type="text" data-bind-path="' + cm + '.footer_copyright"></div>' +
+              '<div class="field field-full"><label>页脚口号</label><input type="text" data-bind-path="' + cm + '.footer_slogan"></div>' +
+            '</div>' +
+          '</div>';
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+      }
+
+      // 8. MEDIA LIBRARY
+      function renderMediaLibrary() {
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>站点图片库管理（' + mediaImages.length + ' 张）</h2>' +
+              '<p>所有上传的图片都会直接保存在 <code>feecore-website/assets/images/</code> 目录，可在全站任意位置引用。</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="dropzone" id="media-dropzone">' +
+            '<div style="font-size:1.6rem; margin-bottom:6px;">📤</div>' +
+            '<strong>点击此处或将图片拖拽到此处上传</strong>' +
+            '<p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">支持 JPG / PNG / WebP，单张不超过 15MB</p>' +
+          '</div>' +
+          '<div class="media-grid">' +
+            mediaImages.map(function (m) {
+              return (
+                '<div class="media-item">' +
+                  '<img src="' + esc(m.path) + '?t=' + Date.now() + '" alt="' + esc(m.filename) + '">' +
+                  '<div class="media-meta">' +
+                    '<div class="media-name">' + esc(m.filename) + '</div>' +
+                    '<div class="media-sub">' +
+                      '<span>' + esc(m.sizeKB ? m.sizeKB + " KB" : "") + '</span>' +
+                      '<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px; font-size:0.72rem;" data-copy-img-path="' + esc(m.path) + '">复制路径</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>';
+
+        mainEl.innerHTML = html;
+
+        const dz = document.getElementById("media-dropzone");
+        dz.addEventListener("click", function () {
+          triggerDirectUpload(function () {
+            renderMediaLibrary();
+          });
+        });
+        dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+        dz.addEventListener("drop", async function (e) {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          const files = Array.from(e.dataTransfer.files || []);
+          for (const f of files) {
+            try { await uploadImageFile(f); } catch (err) { showToast(err.message, true); }
+          }
+          renderMediaLibrary();
+        });
+
+        mainEl.querySelectorAll("[data-copy-img-path]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const p = btn.getAttribute("data-copy-img-path");
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(p).then(function () { showToast("已复制路径：" + p); });
+            } else {
+              prompt("图片路径：", p);
+            }
+          });
+        });
+      }
+
+      // 9. RAW JSON EDITOR & IMPORT/EXPORT
+      function renderRawJsonEditor() {
+        mainEl.innerHTML =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>原始 content.json 编辑与备份导入</h2>' +
+              '<p>可直接查看/编辑完整 JSON 配置，或导入本地备份文件覆盖当前内容。</p>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<label class="btn btn-outline" style="cursor:pointer;">导入 JSON 文件<input type="file" id="import-json-file" accept=".json,application/json" style="display:none;"></label>' +
+              '<button type="button" class="btn btn-primary" id="btn-apply-raw-json">应用 JSON 修改</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<textarea class="json-editor" id="raw-json-textarea" spellcheck="false"></textarea>' +
+          '</div>';
+
+        const ta = document.getElementById("raw-json-textarea");
+        ta.value = JSON.stringify(contentData, null, 2);
+
+        document.getElementById("btn-apply-raw-json").addEventListener("click", function () {
+          try {
+            const parsed = JSON.parse(ta.value);
+            if (!parsed || typeof parsed !== "object") throw new Error("根节点必须为对象");
+            contentData = parsed;
+            markDirty();
+            showToast("JSON 语法校验通过并已应用，请点击「保存全部修改」写入磁盘");
+          } catch (err) {
+            showToast("JSON 格式错误：" + err.message, true);
+          }
+        });
+
+        document.getElementById("import-json-file").addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || typeof parsed !== "object") throw new Error("无效的 JSON");
+              contentData = parsed;
+              markDirty();
+              renderRawJsonEditor();
+              showToast("已导入 " + file.name + "，请点击「保存全部修改」生效");
+            } catch (err) {
+              showToast("导入失败：" + err.message, true);
+            }
+          };
+          reader.readAsText(file, "utf-8");
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         Modals & Global Controls
+         -------------------------------------------------------------------- */
+      function refreshPreviewFrameIfOpen() {
+        const modal = document.getElementById("preview-modal");
+        if (modal.classList.contains("open")) {
+          const iframe = document.getElementById("preview-iframe");
+          const curSrc = iframe.getAttribute("src") || "index.html";
+          const base = curSrc.split("?")[0];
+          iframe.setAttribute("src", base + "?_t=" + Date.now());
+        }
+      }
+
+      // Sidebar Navigation
+      document.getElementById("side-nav").addEventListener("click", function (e) {
+        const btn = e.target.closest(".side-btn[data-tab]");
+        if (!btn) return;
+        currentTab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".side-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderActiveTab();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Top Action Buttons
+      document.getElementById("btn-save-all").addEventListener("click", saveAllContent);
+      document.getElementById("btn-export-json").addEventListener("click", downloadJsonBackup);
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          saveAllContent();
+        }
+      });
+
+      // Direct File Upload Handler
+      document.getElementById("direct-upload-input").addEventListener("change", async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const savedPath = await uploadImageFile(file);
+          if (directUploadCallback) directUploadCallback(savedPath);
+        } catch (err) {
+          showToast("上传失败：" + err.message, true);
+        }
+      });
+
+      // Gallery Modal
+      document.getElementById("close-gallery-modal").addEventListener("click", function () {
+        document.getElementById("gallery-modal").classList.remove("open");
+      });
+      document.getElementById("gallery-modal-upload").addEventListener("change", async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const savedPath = await uploadImageFile(file);
+          document.getElementById("gallery-modal").classList.remove("open");
+          if (galleryPickCallback) galleryPickCallback(savedPath);
+        } catch (err) {
+          showToast("上传失败：" + err.message, true);
+        }
+      });
+
+      // Live Preview Modal
+      document.getElementById("btn-live-preview").addEventListener("click", function () {
+        document.getElementById("preview-modal").classList.add("open");
+        refreshPreviewFrameIfOpen();
+      });
+      document.getElementById("close-preview-modal").addEventListener("click", function () {
+        document.getElementById("preview-modal").classList.remove("open");
+      });
+      document.getElementById("reload-preview-btn").addEventListener("click", refreshPreviewFrameIfOpen);
+      document.querySelectorAll(".preview-page-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".preview-page-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const pg = btn.getAttribute("data-page");
+          document.getElementById("preview-iframe").setAttribute("src", pg + "?_t=" + Date.now());
+        });
+      });
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>
