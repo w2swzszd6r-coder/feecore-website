@@ -1279,7 +1279,7 @@
           confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
-        fetch("https://formsubmit.co/ajax/feecorestevia@gmail.com", {
+        fetch("https://formsubmit.co/ajax/contact@feecorestevia.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
