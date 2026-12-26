@@ -1255,9 +1255,40 @@
         };
         renderConfirmationSummary();
 
-        inquiryForm.style.display = "none";
-        confirmationBox.classList.add("show");
-        confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const submitBtn = inquiryForm.querySelector('button[type="submit"], input[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; }
+
+        const payload = {
+          _subject: "New B2B Inquiry — FEECORE Website (" + refId + ")",
+          _template: "table",
+          _captcha: "false",
+          "Reference ID": refId,
+          "Full Name": fullName.value.trim(),
+          "Work Email": workEmail.value.trim(),
+          "Company": company.value.trim(),
+          "Country / Market": region.value,
+          "Inquiry Purpose": purpose.value,
+          "Series of Interest": checkedSeries.length ? checkedSeries.join(", ") : "Not specified",
+          "Estimated Volume": volumeSelect ? volumeSelect.value : "Not specified",
+          "Application Details": message.value.trim()
+        };
+
+        function showConfirmation() {
+          inquiryForm.style.display = "none";
+          confirmationBox.classList.add("show");
+          confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        fetch("https://formsubmit.co/ajax/feecorestevia@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (res) { return res.json(); })
+          .then(function () { showConfirmation(); })
+          .catch(function () {
+            if (submitBtn) { submitBtn.disabled = false; }
+            window.alert("Sorry, your inquiry could not be sent right now. Please email us directly at contact@feecorestevia.com");
+          });
       });
 
       if (resetFormBtn) {
