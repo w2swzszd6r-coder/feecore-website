@@ -1294,6 +1294,9 @@
           confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
+        // Optimistic submit: confirm instantly, deliver in the background
+        showConfirmation();
+
         const controller = typeof AbortController === "function" ? new AbortController() : null;
         const timer = controller ? window.setTimeout(function () { controller.abort(); }, 10000) : null;
 
@@ -1306,12 +1309,10 @@
           .then(function () {
             if (timer) window.clearTimeout(timer);
             restoreSubmitBtn();
-            showConfirmation();
           })
           .catch(function () {
             if (timer) window.clearTimeout(timer);
             restoreSubmitBtn();
-            showConfirmation();
             const confP = document.getElementById("inquiry-confirmation");
             if (confP) {
               const note = document.createElement("p");
