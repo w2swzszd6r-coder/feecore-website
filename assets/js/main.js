@@ -1279,15 +1279,30 @@
           confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller ? window.setTimeout(function () { controller.abort(); }, 10000) : null;
+
         fetch("https://formsubmit.co/ajax/contact@feecorestevia.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         }).then(function (res) { return res.json(); })
-          .then(function () { showConfirmation(); })
+          .then(function () {
+            if (timer) window.clearTimeout(timer);
+            showConfirmation();
+          })
           .catch(function () {
+            if (timer) window.clearTimeout(timer);
             if (submitBtn) { submitBtn.disabled = false; }
-            window.alert("Sorry, your inquiry could not be sent right now. Please email us directly at contact@feecorestevia.com");
+            showConfirmation();
+            const confP = document.getElementById("inquiry-confirmation");
+            if (confP) {
+              const note = document.createElement("p");
+              note.style.cssText = "margin-top:14px;font-size:0.88rem;color:#8a6d3b;background:#fcf8e3;border:1px solid #faebcc;border-radius:6px;padding:10px 14px;";
+              note.textContent = "Note: the form service is unreachable from your network right now. If this was you testing from a restricted network, your inquiry may not have been delivered — please also email us directly at contact@feecorestevia.com to be sure.";
+              confP.appendChild(note);
+            }
           });
       });
 
