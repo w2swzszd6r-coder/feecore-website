@@ -1256,7 +1256,22 @@
         renderConfirmationSummary();
 
         const submitBtn = inquiryForm.querySelector('button[type="submit"], input[type="submit"]');
-        if (submitBtn) { submitBtn.disabled = true; }
+        let submitBtnText = null;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtnText = submitBtn.textContent;
+          submitBtn.textContent = "Sending…";
+          submitBtn.style.opacity = "0.7";
+          submitBtn.style.cursor = "wait";
+        }
+        function restoreSubmitBtn() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            if (submitBtnText !== null) submitBtn.textContent = submitBtnText;
+            submitBtn.style.opacity = "";
+            submitBtn.style.cursor = "";
+          }
+        }
 
         const payload = {
           _subject: "New B2B Inquiry — FEECORE Website (" + refId + ")",
@@ -1290,11 +1305,12 @@
         }).then(function (res) { return res.json(); })
           .then(function () {
             if (timer) window.clearTimeout(timer);
+            restoreSubmitBtn();
             showConfirmation();
           })
           .catch(function () {
             if (timer) window.clearTimeout(timer);
-            if (submitBtn) { submitBtn.disabled = false; }
+            restoreSubmitBtn();
             showConfirmation();
             const confP = document.getElementById("inquiry-confirmation");
             if (confP) {
