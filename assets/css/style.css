@@ -675,26 +675,25 @@ p {
   padding: 26px 30px 28px;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  transition: opacity 0.2s ease 0.3s, transform 0.2s ease 0.3s, visibility 0s linear 0.3s;
   z-index: 240;
 }
 
 .mega-menu::before {
   content: "";
   position: absolute;
-  top: -14px;
+  top: -18px;
   left: 0;
   right: 0;
-  height: 14px;
+  height: 18px;
 }
 
 .nav-mega-wrap.open .mega-menu,
 .nav-mega-wrap:hover .mega-menu {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+  transition: opacity 0.18s ease 0s, transform 0.18s ease 0s, visibility 0s;
 }
 
 .mega-eyebrow {
@@ -746,7 +745,7 @@ p {
 
 .mega-sub {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   min-width: 180px;
   background-color: var(--white);
@@ -759,18 +758,30 @@ p {
   gap: 2px;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
   transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition: opacity 0.18s ease 0.3s, transform 0.18s ease 0.3s, visibility 0s linear 0.3s;
   z-index: 250;
+}
+
+.mega-sub::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
 }
 
 .mega-cat.has-sub:hover .mega-sub,
 .mega-cat.has-sub.open .mega-sub {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
   transform: translateY(0);
+  transition: opacity 0.16s ease 0s, transform 0.16s ease 0s, visibility 0s;
+}
+
+.mega-menu a::after {
+  display: none !important;
 }
 
 .mega-sub a {
