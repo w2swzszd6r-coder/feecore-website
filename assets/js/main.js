@@ -105,6 +105,61 @@
     });
 
     /* ------------------------------------------------------------------------
+       0b. Products Mega Menu & Mobile Products Submenu
+       ------------------------------------------------------------------------ */
+    (function initMegaNav() {
+      const canHover = !(window.matchMedia && window.matchMedia("(hover: none)").matches);
+
+      document.querySelectorAll("[data-mobile-subnav]").forEach(function (group) {
+        const btn = group.querySelector(".mobile-sub-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          const open = group.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      });
+
+      if (canHover) return;
+
+      // Touch devices without hover: first tap opens the panel, second tap navigates.
+      document.querySelectorAll("[data-nav-mega]").forEach(function (wrap) {
+        const trigger = wrap.querySelector(".nav-mega-trigger");
+        if (!trigger) return;
+        trigger.addEventListener("click", function (e) {
+          if (!wrap.classList.contains("open")) {
+            e.preventDefault();
+            wrap.classList.add("open");
+          }
+        });
+        wrap.querySelectorAll(".mega-cat.has-sub > a").forEach(function (catLink) {
+          catLink.addEventListener("click", function (e) {
+            const cat = catLink.parentElement;
+            if (!cat.classList.contains("open")) {
+              e.preventDefault();
+              cat.classList.add("open");
+            }
+          });
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("[data-nav-mega].open").forEach(function (wrap) {
+          if (!wrap.contains(e.target)) wrap.classList.remove("open");
+        });
+        document.querySelectorAll(".mega-cat.open").forEach(function (cat) {
+          if (!cat.contains(e.target)) cat.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          document.querySelectorAll("[data-nav-mega].open").forEach(function (w) { w.classList.remove("open"); });
+          document.querySelectorAll(".mega-cat.open").forEach(function (c) { c.classList.remove("open"); });
+        }
+      });
+    })();
+
+    /* ------------------------------------------------------------------------
        1. Hero Ambient Botanical Light Motes & Subtle Desktop 3D Tilt
        ------------------------------------------------------------------------ */
     (function initHeroAmbientMotes() {

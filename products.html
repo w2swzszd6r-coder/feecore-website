@@ -42,8 +42,30 @@
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="index.html" data-i18n="common.nav_home">Home</a>
         <a href="about.html" data-i18n="common.nav_about">About Us</a>
-        <a href="products.html" class="active" data-i18n="common.nav_products">Products</a>
+        <div class="nav-mega-wrap" data-nav-mega>
+          <a href="products.html" class="nav-mega-trigger active" data-i18n="common.nav_products">Products<svg class="nav-mega-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="mega-menu">
+            <span class="mega-eyebrow" data-i18n="common.mega_eyebrow">Product Categories</span>
+            <ul class="mega-cat-list">
+              <li class="mega-cat has-sub">
+                <a href="products.html#stevia"><span data-i18n="common.cat_stevia">Stevia</span><svg class="mega-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></a>
+                <div class="mega-sub">
+                  <a href="product-sg.html">SG</a>
+                  <a href="product-ra.html">RA</a>
+                  <a href="product-rm.html">RM</a>
+                  <a href="product-rd.html">RD</a>
+                  <a href="product-gsg.html">GSG</a>
+                  <a href="product-stv.html">STV</a>
+                </div>
+              </li>
+              <li class="mega-cat"><a href="products.html#sucralose"><span data-i18n="common.cat_sucralose">Sucralose</span></a></li>
+              <li class="mega-cat"><a href="products.html#allulose"><span data-i18n="common.cat_allulose">Allulose</span></a></li>
+              <li class="mega-cat"><a href="products.html#monk-fruit"><span data-i18n="common.cat_monkfruit">Monk Fruit Extract</span></a></li>
+            </ul>
+          </div>
+        </div>
         <a href="applications.html" data-i18n="common.nav_applications">Applications</a>
+        <a href="news.html" data-i18n="common.nav_news">News &amp; Events</a>
         <a href="contact.html" data-i18n="common.nav_contact">Contact Us</a>
       </nav>
 
@@ -84,8 +106,20 @@
       <div class="mobile-nav-links">
         <a href="index.html" data-i18n="common.nav_home">Home</a>
         <a href="about.html" data-i18n="common.nav_about">About Us</a>
-        <a href="products.html" class="active" data-i18n="common.nav_products">Products</a>
+        <div class="mobile-nav-group" data-mobile-subnav>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false"><span data-i18n="common.nav_products">Products</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mobile-sub-list">
+            <a href="products.html#stevia" data-i18n="common.cat_stevia">Stevia</a>
+            <div class="mobile-sub-series">
+              <a href="product-sg.html">SG</a><a href="product-ra.html">RA</a><a href="product-rm.html">RM</a><a href="product-rd.html">RD</a><a href="product-gsg.html">GSG</a><a href="product-stv.html">STV</a>
+            </div>
+            <a href="products.html#sucralose" data-i18n="common.cat_sucralose">Sucralose</a>
+            <a href="products.html#allulose" data-i18n="common.cat_allulose">Allulose</a>
+            <a href="products.html#monk-fruit" data-i18n="common.cat_monkfruit">Monk Fruit Extract</a>
+          </div>
+        </div>
         <a href="applications.html" data-i18n="common.nav_applications">Applications</a>
+        <a href="news.html" data-i18n="common.nav_news">News &amp; Events</a>
         <a href="contact.html" data-i18n="common.nav_contact">Contact Us</a>
       </div>
       <div class="mobile-nav-cta">
@@ -568,6 +602,7 @@
             <li><a href="about.html" data-i18n="common.nav_about">About Us</a></li>
             <li><a href="products.html" data-i18n="common.footer_products">Products Portfolio</a></li>
             <li><a href="applications.html" data-i18n="common.nav_applications">Food Applications</a></li>
+            <li><a href="news.html" data-i18n="common.nav_news">News &amp; Events</a></li>
             <li><a href="contact.html" data-i18n="common.nav_contact">Contact Us</a></li>
           </ul>
         </div>
@@ -575,12 +610,12 @@
         <div class="footer-col">
           <h4 data-i18n="common.footer_products">Product Series</h4>
           <ul class="footer-links">
-            <li><a href="products.html#ra">RA &mdash; Rebaudioside A</a></li>
-            <li><a href="products.html#rm">RM &mdash; Rebaudioside M</a></li>
-            <li><a href="products.html#sg">SG &mdash; Steviol Glycosides</a></li>
-            <li><a href="products.html#gsg">GSG &mdash; Glucosyl Steviol Glycosides</a></li>
-            <li><a href="products.html#stv">STV &mdash; Stevioside Series</a></li>
-            <li><a href="products.html#rd">RD &mdash; Rebaudioside D</a></li>
+            <li><a href="product-ra.html">RA &mdash; Rebaudioside A</a></li>
+            <li><a href="product-rm.html">RM &mdash; Rebaudioside M</a></li>
+            <li><a href="product-sg.html">SG &mdash; Steviol Glycosides</a></li>
+            <li><a href="product-gsg.html">GSG &mdash; Glucosyl Steviol Glycosides</a></li>
+            <li><a href="product-stv.html">STV &mdash; Stevioside Series</a></li>
+            <li><a href="product-rd.html">RD &mdash; Rebaudioside D</a></li>
           </ul>
         </div>
 

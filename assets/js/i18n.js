@@ -22,7 +22,10 @@
         title_about: "About Us | FEECORE — Advancing Ingredients. Nourishing Life.",
         title_products: "Products | Six Steviol Glycoside Series (RA, RM, SG, GSG, STV, RD) — FEECORE",
         title_applications: "Applications | Food & Beverage Formulations — FEECORE Steviol Glycosides",
-        title_contact: "Contact Us | B2B Commercial, R&D Sample & Documentation Inquiries — FEECORE"
+        title_contact: "Contact Us | B2B Commercial, R&D Sample & Documentation Inquiries — FEECORE",
+        title_news: "News & Events | FEECORE — Company News, Product Insights & Exhibitions",
+        title_article: "Article | FEECORE News & Events",
+        title_product: "Steviol Glycoside Product Series | FEECORE"
       },
       common: {
         utility_region: "Global B2B Ingredient Supply · United States · Canada · Worldwide",
@@ -35,6 +38,12 @@
         nav_products: "Products",
         nav_applications: "Applications",
         nav_contact: "Contact Us",
+        nav_news: "News & Events",
+        mega_eyebrow: "Product Categories",
+        cat_stevia: "Stevia",
+        cat_sucralose: "Sucralose",
+        cat_allulose: "Allulose",
+        cat_monkfruit: "Monk Fruit Extract",
         cta_header: "Request Samples & Quote",
         mobile_menu: "Toggle Menu",
         footer_desc: "FEECORE is a specialized steviol glycosides company focused on the development, production, and supply of high-quality natural sweetening ingredients for the global food and beverage industry.",
@@ -589,6 +598,38 @@
         btn_print: "Print Inquiry Copy",
         btn_another: "Submit Another Inquiry"
       },
+      news: {
+        crumb: "News & Events",
+        eyebrow: "Company News & Industry Updates",
+        h1: "News & Events",
+        lead: "The latest from FEECORE — company updates, product insights, exhibition schedules, and practical sourcing guides for steviol glycoside buyers.",
+        upcoming: "Upcoming Event",
+        latest: "Latest News",
+        read_more: "Read More",
+        back: "Back to News & Events",
+        not_found: "Sorry, this article could not be found.",
+        empty: "No articles published yet. Please check back soon.",
+        published: "Published"
+      },
+      product: {
+        crumb: "Products",
+        back: "Back to All Products",
+        specs_h2: "Specifications at a Glance",
+        lbl_grades: "Grades",
+        lbl_assay: "Assay",
+        lbl_sweetness: "Relative Sweetness",
+        lbl_solubility: "Solubility",
+        lbl_sensory: "Sensory Profile",
+        lbl_stability: "Stability",
+        lbl_apps: "Applications",
+        lbl_reg: "Regulatory & Documentation",
+        series_eyebrow: "Product Series",
+        cta_h2: "Request Samples, TDS / SDS / COA or a Quote",
+        cta_p: "Tell us your application and target specification — our commercial and technical teams typically respond within 1–2 business days.",
+        cta_sample: "Request R&D Sample",
+        cta_tds: "Request TDS / SDS / COA",
+        other_series: "Explore Other Series"
+      },
       dynamic: {
         calc_guidance: {
           beverage: "For clear RTD beverages, pre-dissolve steviol glycosides in warm deionized water (60°C) before acid addition to guarantee crystal-clear shelf stability. Pair with Reb M or a 10%–20% fruit/polyol body modifier for crisp sucrose mouthfeel.",
@@ -621,7 +662,10 @@
         title_about: "会社概要 | FEECORE — Advancing Ingredients. Nourishing Life.",
         title_products: "製品情報 | 6つのステビオール配糖体シリーズ（RA・RM・SG・GSG・STV・RD）— FEECORE",
         title_applications: "用途・食品への応用 | FEECORE ステビオール配糖体",
-        title_contact: "お問い合わせ | B2B商材・R&Dサンプル・技術資料のご請求 — FEECORE"
+        title_contact: "お問い合わせ | B2B商材・R&Dサンプル・技術資料のご請求 — FEECORE",
+        title_news: "ニュース・イベント | FEECORE — 会社ニュース・製品インサイト・展示会",
+        title_article: "記事 | FEECORE ニュース・イベント",
+        title_product: "ステビオール配糖体製品シリーズ | FEECORE"
       },
       common: {
         utility_region: "グローバルB2B原料供給 · 米国 · カナダ · 世界市場",
@@ -634,6 +678,12 @@
         nav_products: "製品情報",
         nav_applications: "用途・応用",
         nav_contact: "お問い合わせ",
+        nav_news: "ニュース・イベント",
+        mega_eyebrow: "製品カテゴリー",
+        cat_stevia: "ステビア",
+        cat_sucralose: "スクラロース",
+        cat_allulose: "アルロース",
+        cat_monkfruit: "モンクフルーツエキス",
         cta_header: "サンプル・見積依頼",
         mobile_menu: "メニューを開閉",
         footer_desc: "世界の食品・飲料メーカー様向けに高純度ステビオール配糖体を供給する国際B2B食品原料サプライヤーです。",
@@ -1188,6 +1238,38 @@
         btn_print: "受付内容を印刷",
         btn_another: "別のお問い合わせを送信"
       },
+      news: {
+        crumb: "ニュース・イベント",
+        eyebrow: "会社ニュースと業界情報",
+        h1: "ニュース・イベント",
+        lead: "FEECOREの最新情報——会社からのお知らせ、製品インサイト、展示会スケジュール、ステビオール配糖体バイヤー向けの実践的な調達ガイド。",
+        upcoming: "開催予定のイベント",
+        latest: "最新ニュース",
+        read_more: "続きを読む",
+        back: "ニュース一覧に戻る",
+        not_found: "申し訳ございません。この記事は見つかりませんでした。",
+        empty: "まだ記事が公開されていません。しばらくしてから再度ご確認ください。",
+        published: "公開日"
+      },
+      product: {
+        crumb: "製品情報",
+        back: "製品一覧に戻る",
+        specs_h2: "主要規格一覧",
+        lbl_grades: "グレード",
+        lbl_assay: "含量（アッセイ）",
+        lbl_sweetness: "相対甘度",
+        lbl_solubility: "溶解性",
+        lbl_sensory: "官能プロファイル",
+        lbl_stability: "安定性",
+        lbl_apps: "用途・応用",
+        lbl_reg: "規制・関連資料",
+        series_eyebrow: "製品シリーズ",
+        cta_h2: "サンプル・TDS / SDS / COA・お見積りのご依頼",
+        cta_p: "用途と目標規格をお知らせください。営業・技術チームが通常1〜2営業日以内に回答いたします。",
+        cta_sample: "R&Dサンプルを請求",
+        cta_tds: "TDS / SDS / COAを請求",
+        other_series: "その他のシリーズを見る"
+      },
       dynamic: {
         calc_guidance: {
           beverage: "透明なRTD飲料では、酸味料を添加する前に60°C程度の温水でステビオール配糖体を事前溶解させることで、保存中の白濁を防ぎ透明感を確保できます。Reb Mや果汁・ポリオール（10〜20%）と併用すると砂糖に近いキレのあるコクが得られます。",
@@ -1220,7 +1302,10 @@
         title_about: "회사 소개 | FEECORE — Advancing Ingredients. Nourishing Life.",
         title_products: "제품 안내 | 6대 스테비올 배당체 시리즈 (RA, RM, SG, GSG, STV, RD) — FEECORE",
         title_applications: "식품·음료 응용 분야 | FEECORE 스테비올 배당체",
-        title_contact: "문의하기 | B2B 견적·R&D 샘플·기술자료 요청 — FEECORE"
+        title_contact: "문의하기 | B2B 견적·R&D 샘플·기술자료 요청 — FEECORE",
+        title_news: "뉴스 및 이벤트 | FEECORE — 회사 소식, 제품 인사이트, 박람회",
+        title_article: "기사 | FEECORE 뉴스 및 이벤트",
+        title_product: "스테비올 배당체 제품 시리즈 | FEECORE"
       },
       common: {
         utility_region: "글로벌 B2B 원료 공급 · 미국 · 캐나다 · 전 세계",
@@ -1233,6 +1318,12 @@
         nav_products: "제품 안내",
         nav_applications: "적용 분야",
         nav_contact: "문의하기",
+        nav_news: "뉴스 및 이벤트",
+        mega_eyebrow: "제품 카테고리",
+        cat_stevia: "스테비아",
+        cat_sucralose: "수크랄로스",
+        cat_allulose: "알룰로스",
+        cat_monkfruit: "몽크프루트 추출물",
         cta_header: "샘플 및 견적 요청",
         mobile_menu: "메뉴 열기/닫기",
         footer_desc: "전 세계 식품 및 음료 제조사에 고순도 스테비올 배당체 원료를 공급하는 국제 B2B 식품원료 전문 기업입니다.",
@@ -1787,6 +1878,38 @@
         btn_print: "문의 내역 인쇄",
         btn_another: "추가 문의 작성"
       },
+      news: {
+        crumb: "뉴스 및 이벤트",
+        eyebrow: "회사 소식 및 산업 업데이트",
+        h1: "뉴스 및 이벤트",
+        lead: "FEECORE의 최신 소식 — 회사 소식, 제품 인사이트, 박람회 일정, 스테비올 배당체 바이어를 위한 실용적인 소싱 가이드.",
+        upcoming: "예정된 이벤트",
+        latest: "최신 뉴스",
+        read_more: "자세히 보기",
+        back: "뉴스 목록으로 돌아가기",
+        not_found: "죄송합니다. 이 기사를 찾을 수 없습니다.",
+        empty: "아직 게시된 기사가 없습니다. 곧 다시 확인해 주세요.",
+        published: "게시일"
+      },
+      product: {
+        crumb: "제품 안내",
+        back: "전체 제품으로 돌아가기",
+        specs_h2: "주요 규격 한눈에 보기",
+        lbl_grades: "등급",
+        lbl_assay: "함량(어세이)",
+        lbl_sweetness: "상대 감미도",
+        lbl_solubility: "용해도",
+        lbl_sensory: "관능 프로파일",
+        lbl_stability: "안정성",
+        lbl_apps: "적용 분야",
+        lbl_reg: "규제 및 자료",
+        series_eyebrow: "제품 시리즈",
+        cta_h2: "샘플, TDS / SDS / COA, 견적 요청",
+        cta_p: "용도와 목표 규격을 알려 주시면 영업·기술팀이 보통 1~2영업일 이내에 답변드립니다.",
+        cta_sample: "R&D 샘플 요청",
+        cta_tds: "TDS / SDS / COA 요청",
+        other_series: "다른 시리즈 보기"
+      },
       dynamic: {
         calc_guidance: {
           beverage: "맑은 RTD 음료의 경우 산미료를 넣기 전 60°C의 탈이온수에 스테비올 배당체를 미리 용해하면 저장 중 탁 발생 없이 투명한 품질을 유지할 수 있습니다. Reb M 또는 10~20%의 과일·폴리올 바디 모디파이어와 병용하면 설탕처럼 깔끔한 질감을 구현합니다.",
@@ -1819,7 +1942,10 @@
         title_about: "Quiénes somos | FEECORE — Impulsando ingredientes. Alimentando la vida.",
         title_products: "Productos | Seis series de glucósidos de esteviol (RA, RM, SG, GSG, STV, RD) — FEECORE",
         title_applications: "Aplicaciones | Formulaciones para alimentos y bebidas — Glucósidos de esteviol FEECORE",
-        title_contact: "Contacto | Consultas comerciales B2B, muestras de I+D y documentación — FEECORE"
+        title_contact: "Contacto | Consultas comerciales B2B, muestras de I+D y documentación — FEECORE",
+        title_news: "Noticias y eventos | FEECORE — Novedades, perspectivas de producto y ferias",
+        title_article: "Artículo | Noticias y eventos de FEECORE",
+        title_product: "Serie de glucósidos de esteviol | FEECORE"
       },
       common: {
         utility_region: "Suministro global de ingredientes B2B · Estados Unidos · Canadá · En todo el mundo",
@@ -1832,6 +1958,12 @@
         nav_products: "Productos",
         nav_applications: "Aplicaciones",
         nav_contact: "Contacto",
+        nav_news: "Noticias y eventos",
+        mega_eyebrow: "Categorías de productos",
+        cat_stevia: "Estevia",
+        cat_sucralose: "Sucralosa",
+        cat_allulose: "Alulosa",
+        cat_monkfruit: "Extracto de fruta del monje",
         cta_header: "Solicitar muestras y cotización",
         mobile_menu: "Abrir o cerrar menú",
         footer_desc: "FEECORE es una empresa especializada en glucósidos de esteviol dedicada al desarrollo, la producción y el suministro de ingredientes edulcorantes naturales de alta calidad para la industria global de alimentos y bebidas.",
@@ -2386,6 +2518,38 @@
         btn_print: "Imprimir copia de la consulta",
         btn_another: "Enviar otra consulta"
       },
+      news: {
+        crumb: "Noticias y eventos",
+        eyebrow: "Noticias de la empresa y novedades del sector",
+        h1: "Noticias y eventos",
+        lead: "Lo último de FEECORE: novedades de la empresa, perspectivas de producto, calendario de ferias y guías prácticas de compras para compradores de glucósidos de esteviol.",
+        upcoming: "Próximo evento",
+        latest: "Últimas noticias",
+        read_more: "Leer más",
+        back: "Volver a Noticias y eventos",
+        not_found: "Lo sentimos, no se pudo encontrar este artículo.",
+        empty: "Aún no hay artículos publicados. Vuelva pronto.",
+        published: "Publicado"
+      },
+      product: {
+        crumb: "Productos",
+        back: "Volver a todos los productos",
+        specs_h2: "Especificaciones de un vistazo",
+        lbl_grades: "Grados",
+        lbl_assay: "Ensayo",
+        lbl_sweetness: "Dulzor relativo",
+        lbl_solubility: "Solubilidad",
+        lbl_sensory: "Perfil sensorial",
+        lbl_stability: "Estabilidad",
+        lbl_apps: "Aplicaciones",
+        lbl_reg: "Normativa y documentación",
+        series_eyebrow: "Serie de productos",
+        cta_h2: "Solicite muestras, TDS / SDS / COA o una cotización",
+        cta_p: "Indíquenos su aplicación y especificación objetivo; nuestros equipos comercial y técnico suelen responder en 1–2 días hábiles.",
+        cta_sample: "Solicitar muestra de I+D",
+        cta_tds: "Solicitar TDS / SDS / COA",
+        other_series: "Explorar otras series"
+      },
       dynamic: {
         calc_guidance: {
           beverage: "Para bebidas RTD transparentes, disuelva previamente los glucósidos de esteviol en agua desionizada tibia (60°C) antes de añadir los ácidos para garantizar una estabilidad en anaquel cristalina. Combine con Reb M o con un modificador de cuerpo de fruta/poliol al 10%–20% para lograr una sensación en boca nítida como la de la sacarosa.",
@@ -2415,6 +2579,9 @@
 
   function detectPage() {
     const path = (window.location.pathname || "").toLowerCase();
+    if (path.indexOf("news") !== -1) return "news";
+    if (path.indexOf("article") !== -1) return "article";
+    if (path.indexOf("product-") !== -1) return "product";
     if (path.indexOf("about") !== -1) return "about";
     if (path.indexOf("products") !== -1) return "products";
     if (path.indexOf("applications") !== -1) return "applications";
@@ -2487,7 +2654,7 @@
       }
       if (content.pages && content.pages[lang]) {
         const pg = content.pages[lang];
-        ["home", "about", "products", "applications", "contact"].forEach(function (sec) {
+        ["home", "about", "products", "applications", "contact", "news", "product"].forEach(function (sec) {
           if (pg[sec]) deepMerge(DICT[lang][sec], pg[sec]);
         });
         if (!DICT[lang].dynamic) DICT[lang].dynamic = {};

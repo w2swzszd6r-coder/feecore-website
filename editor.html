@@ -714,6 +714,7 @@
         <button type="button" class="side-btn" data-tab="about">关于我们 (About Us)</button>
         <button type="button" class="side-btn" data-tab="applications">应用领域 (Applications)</button>
         <button type="button" class="side-btn" data-tab="contact">联系信息与页脚</button>
+        <button type="button" class="side-btn" data-tab="news">新闻&活动 (News)</button>
         <button type="button" class="side-btn" data-tab="media">站点图片库上传</button>
         <button type="button" class="side-btn" data-tab="json">原始 JSON / 导入导出</button>
       </nav>
@@ -770,6 +771,7 @@
             <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="products.html">产品 Products</button>
             <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="applications.html">应用 Applications</button>
             <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="contact.html">联系 Contact</button>
+            <button type="button" class="btn btn-outline btn-sm preview-page-btn" data-page="news.html">新闻 News</button>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <button type="button" class="btn btn-light btn-sm" id="reload-preview-btn">刷新预览</button>
@@ -1144,6 +1146,7 @@
         else if (currentTab === "about") renderAboutEditor();
         else if (currentTab === "applications") renderApplicationsEditor();
         else if (currentTab === "contact") renderContactEditor();
+        else if (currentTab === "news") renderNewsEditor();
         else if (currentTab === "media") renderMediaLibrary();
         else if (currentTab === "json") renderRawJsonEditor();
       }
@@ -1742,7 +1745,167 @@
         bindPathInputs();
       }
 
-      // 8. MEDIA LIBRARY
+      // 8. NEWS & EVENTS EDITOR
+      function renderNewsEditor() {
+        if (!contentData.news || typeof contentData.news !== "object") contentData.news = {};
+        const news = contentData.news;
+        if (!Array.isArray(news.events)) news.events = [];
+        if (!Array.isArray(news.articles)) news.articles = [];
+        const l = editLang;
+        let html =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2>新闻&活动管理（' + news.events.length + ' 个活动 / ' + news.articles.length + ' 篇文章）</h2>' +
+              '<p>在这里新增、编辑或删除新闻文章与活动预告。改完点右上角「保存全部修改」，再到 GitHub Desktop 推送即可发布。正文用空行分段。</p>' +
+            '</div>' +
+          '</div>' +
+          renderLangBar();
+
+        html +=
+          '<div class="card"><div class="card-head">' +
+            '<div class="card-title">活动预告（新闻页顶部深绿色滚动条）</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-add-event">+ 新增活动</button>' +
+          '</div></div>';
+        news.events.forEach(function (ev, idx) {
+          const p = "news.events." + idx;
+          html +=
+            '<div class="card ' + (ev.enabled === false ? "disabled-slide" : "") + '">' +
+              '<div class="card-head">' +
+                '<div class="card-title">活动 #' + (idx + 1) + ' — ' + esc((ev.title && ev.title[l]) || (ev.title && ev.title.en) || "未命名") + '</div>' +
+                '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                  '<label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; cursor:pointer;">' +
+                    '<input type="checkbox" data-event-toggle="' + idx + '" ' + (ev.enabled !== false ? "checked" : "") + '> 启用展示' +
+                  '</label>' +
+                  '<button type="button" class="btn btn-light btn-sm" data-event-copy="' + idx + '">用英文覆盖日/韩/西</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-event-del="' + idx + '">删除</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid">' +
+                '<div class="field"><label>日期文字（如：Oct 28–30 或 2026–2027）</label><input type="text" data-bind-path="' + p + '.dateText"></div>' +
+                '<div class="field"><label>地点（当前语言：' + l.toUpperCase() + '）</label><input type="text" data-bind-path="' + p + '.location.' + l + '"></div>' +
+                '<div class="field field-full"><label>活动标题（当前语言：' + l.toUpperCase() + '）</label><input type="text" data-bind-path="' + p + '.title.' + l + '"></div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        html +=
+          '<div class="card"><div class="card-head">' +
+            '<div class="card-title">新闻文章（新闻页卡片 + 独立文章页）</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-add-article">+ 新增文章</button>' +
+          '</div></div>';
+        news.articles.forEach(function (a, idx) {
+          const p = "news.articles." + idx;
+          html +=
+            '<div class="card ' + (a.enabled === false ? "disabled-slide" : "") + '">' +
+              '<div class="card-head">' +
+                '<div class="card-title">文章 #' + (idx + 1) + ' — ' + esc((a.title && a.title[l]) || (a.title && a.title.en) || "未命名") + '</div>' +
+                '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                  '<label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; cursor:pointer;">' +
+                    '<input type="checkbox" data-article-toggle="' + idx + '" ' + (a.enabled !== false ? "checked" : "") + '> 启用展示' +
+                  '</label>' +
+                  '<button type="button" class="btn btn-light btn-sm" data-article-copy="' + idx + '">用英文覆盖日/韩/西</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-article-del="' + idx + '">删除</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid">' +
+                '<div class="field"><label>发布日期（格式：2026-12-18）</label><input type="text" data-bind-path="' + p + '.date"></div>' +
+                '<div class="field"><label>分类标签（当前语言：' + l.toUpperCase() + '，如：Company News）</label><input type="text" data-bind-path="' + p + '.tag.' + l + '"></div>' +
+                imgPickerHtml("文章配图（支持直接上传或从图库选择）", p + ".image", false) +
+                '<div class="field field-full"><label>文章标题（当前语言：' + l.toUpperCase() + '）</label><input type="text" data-bind-path="' + p + '.title.' + l + '"></div>' +
+                '<div class="field field-full"><label>文章摘要——卡片上显示的一两句话（当前语言：' + l.toUpperCase() + '）</label><textarea rows="2" data-bind-path="' + p + '.excerpt.' + l + '"></textarea></div>' +
+                '<div class="field field-full"><label>正文——用空行分段（当前语言：' + l.toUpperCase() + '）</label><textarea rows="6" data-bind-path="' + p + '.body.' + l + '"></textarea></div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        mainEl.innerHTML = html;
+        bindLangTabs();
+        bindPathInputs();
+        bindImagePickers();
+
+        document.getElementById("btn-add-event").addEventListener("click", function () {
+          contentData.news.events.push({
+            id: "e" + Date.now(),
+            enabled: true,
+            dateText: "",
+            location: { en: "", ja: "", ko: "", es: "" },
+            title: { en: "", ja: "", ko: "", es: "" }
+          });
+          markDirty();
+          renderNewsEditor();
+          showToast("已新增活动，请填写内容");
+        });
+
+        document.getElementById("btn-add-article").addEventListener("click", function () {
+          contentData.news.articles.push({
+            id: "a" + Date.now(),
+            enabled: true,
+            date: new Date().toISOString().slice(0, 10),
+            image: "assets/images/stevia-cultivation.jpg",
+            tag: { en: "Company News", ja: "", ko: "", es: "" },
+            title: { en: "", ja: "", ko: "", es: "" },
+            excerpt: { en: "", ja: "", ko: "", es: "" },
+            body: { en: "", ja: "", ko: "", es: "" }
+          });
+          markDirty();
+          renderNewsEditor();
+          showToast("已新增文章，请填写内容");
+        });
+
+        mainEl.querySelectorAll("[data-event-toggle]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const i = parseInt(cb.getAttribute("data-event-toggle"), 10);
+            contentData.news.events[i].enabled = cb.checked;
+            markDirty();
+          });
+        });
+        mainEl.querySelectorAll("[data-event-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-event-copy"), 10);
+            copyEnToOtherLangs(contentData.news.events[i], ["location", "title"]);
+            renderNewsEditor();
+            showToast("已将该活动英文内容覆盖到日/韩/西");
+          });
+        });
+        mainEl.querySelectorAll("[data-event-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-event-del"), 10);
+            if (!window.confirm("确定删除这个活动吗？")) return;
+            contentData.news.events.splice(i, 1);
+            markDirty();
+            renderNewsEditor();
+            showToast("活动已删除");
+          });
+        });
+
+        mainEl.querySelectorAll("[data-article-toggle]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const i = parseInt(cb.getAttribute("data-article-toggle"), 10);
+            contentData.news.articles[i].enabled = cb.checked;
+            markDirty();
+          });
+        });
+        mainEl.querySelectorAll("[data-article-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-article-copy"), 10);
+            copyEnToOtherLangs(contentData.news.articles[i], ["tag", "title", "excerpt", "body"]);
+            renderNewsEditor();
+            showToast("已将该文章英文内容覆盖到日/韩/西");
+          });
+        });
+        mainEl.querySelectorAll("[data-article-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = parseInt(btn.getAttribute("data-article-del"), 10);
+            if (!window.confirm("确定删除这篇文章吗？")) return;
+            contentData.news.articles.splice(i, 1);
+            markDirty();
+            renderNewsEditor();
+            showToast("文章已删除");
+          });
+        });
+      }
+
+      // 9. MEDIA LIBRARY
       function renderMediaLibrary() {
         let html =
           '<div class="panel-header">' +
