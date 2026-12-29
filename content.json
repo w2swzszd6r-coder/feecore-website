@@ -4160,7 +4160,7 @@
         "id": "a2",
         "enabled": true,
         "date": "2026-11-20",
-        "image": "assets/images/lab-hplc-analysis.jpg",
+        "image": "assets/images/hplc-lab-cover.jpg",
         "tag": {
           "en": "Product Insights",
           "ja": "製品インサイト",
@@ -4168,16 +4168,16 @@
           "es": "Perspectivas de producto"
         },
         "title": {
-          "en": "Steviol Glycosides 101: Understanding RA, RM, SG, GSG, STV and RD",
-          "ja": "ステビオール配糖体入門：RA・RM・SG・GSG・STV・RDの違い",
-          "ko": "스테비올 배당체 입문: RA, RM, SG, GSG, STV, RD 이해하기",
-          "es": "Glucósidos de esteviol 101: cómo entender RA, RM, SG, GSG, STV y RD"
+          "en": "Inside Our Lab: How HPLC Testing Guarantees Every Steviol Glycoside Batch",
+          "ja": "ラボ内部紹介：HPLC検査がすべてのステビオール配糖体バッチを保証する仕組み",
+          "ko": "우리 연구실 내부: HPLC 검사가 모든 스테비올 배당체 배치를 보증하는 방법",
+          "es": "Dentro de nuestro laboratorio: cómo las pruebas HPLC garantizan cada lote de glucósidos de esteviol"
         },
         "excerpt": {
-          "en": "A practical introduction to the six FEECORE steviol glycoside series — sweetness profile, typical applications, and how to choose the right grade.",
-          "ja": "FEECOREの6つのステビオール配糖体シリーズを実践的に紹介——甘味プロファイル、主な用途、最適なグレードの選び方。",
-          "ko": "FEECORE의 6가지 스테비올 배당체 시리즈를 실용적으로 소개합니다 — 감미 프로파일, 주요 용도, 적합한 등급 선택 방법.",
-          "es": "Una introducción práctica a las seis series de glucósidos de esteviol de FEECORE: perfil de dulzor, aplicaciones típicas y cómo elegir el grado adecuado."
+          "en": "A practical guide to the six FEECORE steviol glycoside series — and a look inside our quality lab, where HPLC testing verifies the identity, purity and consistency of every batch.",
+          "ja": "FEECOREの6つのステビオール配糖体シリーズを実践的に解説——さらに、すべてのバッチの同定・純度・一貫性をHPLC検査で確認する品質ラボの内部をご紹介します。",
+          "ko": "FEECORE의 6가지 스테비올 배당체 시리즈를 실용적으로 소개하고, 모든 배치의 성분·순도·일관성을 HPLC 검사로 확인하는 품질 연구실 내부를 보여 드립니다.",
+          "es": "Una guía práctica de las seis series de glucósidos de esteviol de FEECORE, y un vistazo a nuestro laboratorio de calidad, donde las pruebas HPLC verifican la identidad, la pureza y la consistencia de cada lote."
         },
         "body": {
           "en": "All FEECORE steviol glycosides start from the same botanical origin — Stevia rebaudiana — but each series offers a distinct sweetness profile and application fit.\n\nRA (Rebaudioside A) is our most versatile series and the industry benchmark, with clean sweetness around 150–200× sucrose. RM (Rebaudioside M) delivers a higher, sugar-like sweetness of roughly 300–350× and is chosen for premium formulations. SG (total steviol glycosides) offers broad application coverage at an economical cost-in-use. GSG (glucosyl steviol glycosides) is produced in line with JECFA specifications, dissolves at 20%–25% w/w and provides a sucrose-like taste — ideal for syrups and beverages. STV (stevioside) is widely used as a pharmaceutical excipient. RD (Rebaudioside D) is a premium high-purity option, slightly above SG and RA in price.\n\nThe video above shows the high-performance liquid chromatograph (HPLC) at work in our quality laboratory — every batch of FEECORE steviol glycosides is tested here. The instrument serves four purposes. First, component analysis: it identifies which steviol glycoside components a sample contains, such as RA, STV, RM and RD. Second, content assay: it measures the actual content of the target components and calculates product purity. Third, impurity detection: it reveals non-target components and their levels. Fourth, quality control: it confirms that each batch meets its product specification and quality standards. When the run is complete, the instrument generates a chromatogram — a chart in which each peak corresponds to a separate component. The position of the peak (its retention time) tells us which component it is, and the size of the peak tells us how much of it the sample contains. Our chemists read every chromatogram to confirm identity, purity and batch-to-batch consistency before a batch is released.\n\nNot sure which grade fits your application? Send us your formulation targets and our technical team will recommend a specification.",
