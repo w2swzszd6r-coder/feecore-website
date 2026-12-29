@@ -791,7 +791,7 @@
       let contentData = null;
       let mediaImages = [];
       let currentTab = "rotary";
-      let editLang = "en"; // Active language tab (en / ja / ko)
+      let editLang = "en"; // Active language tab (en / ja / ko / es)
       let activeProductCode = "RA";
       let isDirty = false;
       let serverOnline = false;
@@ -862,7 +862,7 @@
 
       function copyEnToOtherLangs(targetObj, keys) {
         if (!targetObj || !targetObj.en) return;
-        ["ja", "ko"].forEach(function (lg) {
+        ["ja", "ko", "es"].forEach(function (lg) {
           if (!targetObj[lg]) targetObj[lg] = {};
           keys.forEach(function (k) {
             if (targetObj.en[k] !== undefined) {
@@ -1010,10 +1010,11 @@
                 '<button type="button" class="lang-tab ' + (editLang === "en" ? "active" : "") + '" data-edit-lang="en">English (EN)</button>' +
                 '<button type="button" class="lang-tab ' + (editLang === "ja" ? "active" : "") + '" data-edit-lang="ja">日本語 (JA)</button>' +
                 '<button type="button" class="lang-tab ' + (editLang === "ko" ? "active" : "") + '" data-edit-lang="ko">한국어 (KO)</button>' +
+                '<button type="button" class="lang-tab ' + (editLang === "es" ? "active" : "") + '" data-edit-lang="es">Español (ES)</button>' +
               '</div>' +
             '</div>' +
             (editLang !== "en"
-              ? '<span style="font-size:0.8rem; color:var(--ink2);">提示：如日/韩内容暂不需要单独写，可点击卡片上的「用英文覆盖本卡日/韩」一键同步。</span>'
+              ? '<span style="font-size:0.8rem; color:var(--ink2);">提示：如日/韩/西内容暂不需要单独写，可点击卡片上的「用英文覆盖本卡日/韩/西」一键同步。</span>'
               : '') +
           '</div>'
         );
@@ -1176,7 +1177,7 @@
                   '</label>' +
                   '<button type="button" class="btn btn-outline btn-sm" data-slide-up="' + idx + '" ' + (idx === 0 ? "disabled" : "") + '>↑ 上移</button>' +
                   '<button type="button" class="btn btn-outline btn-sm" data-slide-down="' + idx + '" ' + (idx === slides.length - 1 ? "disabled" : "") + '>↓ 下移</button>' +
-                  '<button type="button" class="btn btn-light btn-sm" data-slide-copy="' + idx + '">用英文覆盖日/韩</button>' +
+                  '<button type="button" class="btn btn-light btn-sm" data-slide-copy="' + idx + '">用英文覆盖日/韩/西</button>' +
                   '<button type="button" class="btn btn-danger btn-sm" data-slide-del="' + idx + '">删除</button>' +
                 '</div>' +
               '</div>' +
@@ -1325,7 +1326,7 @@
             const i = parseInt(btn.getAttribute("data-slide-copy"), 10);
             copyEnToOtherLangs(slides[i], ["tag", "short", "title", "desc", "h1", "h2", "h3", "cta", "href"]);
             renderRotaryEditor();
-            showToast("已将第 " + (i + 1) + " 张的英文同步覆盖到日/韩");
+            showToast("已将第 " + (i + 1) + " 张的英文同步覆盖到日/韩/西");
           });
         });
 
@@ -1368,7 +1369,7 @@
             '<div class="card">' +
               '<div class="card-head">' +
                 '<div class="card-title"><span class="slide-thumb-badge">' + esc(item.code) + '</span><span>' + esc((item[l] && item[l].name) || item.code) + '</span></div>' +
-                '<button type="button" class="btn btn-light btn-sm" data-leaf-copy="' + idx + '">用英文覆盖日/韩</button>' +
+                '<button type="button" class="btn btn-light btn-sm" data-leaf-copy="' + idx + '">用英文覆盖日/韩/西</button>' +
               '</div>' +
               '<div class="form-grid-3" style="margin-bottom:12px;">' +
                 '<div class="field"><label>水平位置 X（%）</label><input type="number" step="0.5" data-bind-path="' + p + '.x"></div>' +
@@ -1406,8 +1407,9 @@
             copyEnToOtherLangs(list[i], []);
             list[i].ja = Object.assign({}, list[i].en);
             list[i].ko = Object.assign({}, list[i].en);
+            list[i].es = Object.assign({}, list[i].en);
             renderLeafEditor();
-            showToast("已同步到日/韩");
+            showToast("已同步到日/韩/西");
           });
         });
       }
@@ -1441,7 +1443,7 @@
             '<div class="card">' +
               '<div class="card-head">' +
                 '<div class="card-title">基础参数与产品图片（' + esc(prod.code) + '）</div>' +
-                '<button type="button" class="btn btn-light btn-sm" id="btn-copy-prod">用英文覆盖本产品日/韩</button>' +
+                '<button type="button" class="btn btn-light btn-sm" id="btn-copy-prod">用英文覆盖本产品日/韩/西</button>' +
               '</div>' +
               '<div class="form-grid" style="margin-bottom:14px;">' +
                 imgPickerHtml("产品展示图片", pPath + ".image", false) +
@@ -1510,12 +1512,12 @@
         const copyBtn = document.getElementById("btn-copy-prod");
         if (copyBtn && prod) {
           copyBtn.addEventListener("click", function () {
-            ["ja", "ko"].forEach(function (lg) {
+            ["ja", "ko", "es"].forEach(function (lg) {
               prod[lg] = JSON.parse(JSON.stringify(prod.en));
             });
             markDirty();
             renderProductsEditor();
-            showToast("已将 " + prod.code + " 英文内容覆盖到日/韩");
+            showToast("已将 " + prod.code + " 英文内容覆盖到日/韩/西");
           });
         }
       }
