@@ -112,9 +112,10 @@
     var defaultImg = "assets/images/stevia-cultivation.jpg";
     grid.innerHTML = articles.map(function (a) {
       var href = localizeHref("article.html?id=" + encodeURIComponent(a.id));
+      var playBadge = a.video ? '<span class="news-card-play" aria-label="Video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' : '';
       return (
         '<a class="news-card" href="' + href + '">' +
-          '<div class="news-card-img"><img src="' + esc(a.image || defaultImg) + '" alt="' + esc(loc(a.title)) + '" loading="lazy"></div>' +
+          '<div class="news-card-img"><img src="' + esc(a.image || defaultImg) + '" alt="' + esc(loc(a.title)) + '" loading="lazy">' + playBadge + '</div>' +
           '<div class="news-card-body">' +
             '<span class="news-tag">' + esc(loc(a.tag)) + '</span>' +
             '<h3 class="news-card-title">' + esc(loc(a.title)) + '</h3>' +
@@ -144,6 +145,17 @@
       return;
     }
     var defaultImg = "assets/images/stevia-cultivation.jpg";
+    var heroMedia = "";
+    if (article.video) {
+      heroMedia =
+        '<div class="article-hero-img">' +
+          '<video controls muted loop playsinline preload="metadata" poster="' + esc(article.poster || article.image || "") + '">' +
+            '<source src="' + esc(article.video) + '" type="video/mp4">' +
+          '</video>' +
+        '</div>';
+    } else if (article.image) {
+      heroMedia = '<div class="article-hero-img"><img src="' + esc(article.image || defaultImg) + '" alt="' + esc(loc(article.title)) + '"></div>';
+    }
     var bodyText = loc(article.body) || "";
     var paragraphs = bodyText.split(/\n\s*\n/).filter(function (p) { return p.trim(); })
       .map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join("");
@@ -153,7 +165,7 @@
         '<span class="article-date">' + esc(t("news.published")) + ' · ' + esc(fmtDate(article.date)) + '</span>' +
       '</div>' +
       '<h1 class="article-title">' + esc(loc(article.title)) + '</h1>' +
-      ((article.image) ? '<div class="article-hero-img"><img src="' + esc(article.image || defaultImg) + '" alt="' + esc(loc(article.title)) + '"></div>' : '') +
+      heroMedia +
       '<div class="article-body">' + paragraphs + '</div>' +
       '<div class="article-back-row"><a class="text-link" href="' + backHref + '">&larr; ' + esc(t("news.back")) + '</a></div>';
     document.title = loc(article.title) + " | FEECORE";

@@ -1811,6 +1811,8 @@
                 '<div class="field"><label>发布日期（格式：2026-12-18）</label><input type="text" data-bind-path="' + p + '.date"></div>' +
                 '<div class="field"><label>分类标签（当前语言：' + l.toUpperCase() + '，如：Company News）</label><input type="text" data-bind-path="' + p + '.tag.' + l + '"></div>' +
                 imgPickerHtml("文章配图（支持直接上传或从图库选择）", p + ".image", false) +
+                '<div class="field"><label>文章视频路径（可选，如：assets/videos/hplc-lab.mp4；填写后文章页以视频代替配图展示）</label><input type="text" data-bind-path="' + p + '.video" placeholder="留空则显示配图"></div>' +
+                '<div class="field"><label>视频封面图路径（可选，留空则用文章配图作封面）</label><input type="text" data-bind-path="' + p + '.poster" placeholder="assets/images/..."></div>' +
                 '<div class="field field-full"><label>文章标题（当前语言：' + l.toUpperCase() + '）</label><input type="text" data-bind-path="' + p + '.title.' + l + '"></div>' +
                 '<div class="field field-full"><label>文章摘要——卡片上显示的一两句话（当前语言：' + l.toUpperCase() + '）</label><textarea rows="2" data-bind-path="' + p + '.excerpt.' + l + '"></textarea></div>' +
                 '<div class="field field-full"><label>正文——用空行分段（当前语言：' + l.toUpperCase() + '）</label><textarea rows="6" data-bind-path="' + p + '.body.' + l + '"></textarea></div>' +
